@@ -4,7 +4,7 @@ Documenting my SAP ABAP learning journey, hands-on coding exercises, ABAP Cloud 
 
 ## Objective
 
-To develop strong SAP ABAP programming skills and prepare for the SAP Certified – Backend Developer – ABAP Cloud (C_ABAPD) certification.
+To develop strong SAP ABAP programming skills and prepare for the SAP ABAP - Backend Developer.
 
 
 ## Learning Areas
