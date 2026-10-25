@@ -103,82 +103,15 @@ All declarations must be placed inside a visibility section. Unneeded sections c
 
 Attributes are variables that store data or represent the state of a class or its objects.
 
-ABAP has two common types of attributes.
-
-### A. Instance Attributes — `DATA`
-
-- Belong to individual objects.
-- Each object maintains its own value.
-- Declared using the `DATA` statement.
-
-Example:
-
-```abap
-DATA conn_id TYPE i.
-```
-
-### B. Static Attributes — `CLASS-DATA`
-
-- Belong to the class rather than an individual object.
-- Shared among all instances of the class.
-- Declared using the `CLASS-DATA` statement.
-
-Example:
-
-```abap
-CLASS-DATA conn_counter TYPE i.
-```
-
-### Complete Example
-
-```abap
-CLASS lcl_connection DEFINITION.
-  PUBLIC SECTION.
-    DATA conn_id TYPE i.
-    CLASS-DATA conn_counter TYPE i.
-ENDCLASS.
-```
-
-In this example:
-- `conn_id` is an instance attribute.
-- `conn_counter` is a static attribute shared by all instances.
-
----
-
-## 5. Instance vs. Static Attributes
-
-| Feature | Instance Attribute | Static Attribute |
-|---|---|---|
-| Declaration | `DATA` | `CLASS-DATA` |
-| Belongs to | Individual object | Class |
-| Number of values | One per object | One shared value |
-| Typical use | Object-specific ID or status | Object counter or shared configuration |
-
-### Example Use Case
-
-Suppose an application creates multiple flight connection objects.
-
-- Each connection has its own `conn_id`.
-- The class maintains `conn_counter` to track a shared count.
-
-This demonstrates the difference between object-specific and class-wide data.
-
----
-
-
-# SAP ABAP OOPs — Types of Attributes
-
-In ABAP Object-Oriented Programming (OOP), attributes are data components used to store values in a class or its objects.
-
 There are three important types of attributes:
 
-1. Static Attributes
-2. Instance Attributes
-3. Constant Attributes
+a. Static Attributes
+b. Instance Attributes
+c. Constant Attributes
 
 ---
 
-## 1. Static Attributes
+## a. Static Attributes
 
 - Static attributes are **class-level properties**.
 - They are declared using the `CLASS-DATA` keyword.
@@ -210,7 +143,7 @@ Here, `company_name` is shared by all instances of `lcl_employee`.
 
 ---
 
-## 2. Instance Attributes
+## b. Instance Attributes
 
 - Instance attributes are **object-level properties**.
 - They are declared using the `DATA` keyword inside a class definition.
@@ -250,7 +183,7 @@ Each object maintains its own `employee_id` value.
 
 ---
 
-## 3. Constant Attributes
+## c. Constant Attributes
 
 - Constants represent **fixed values that cannot be changed after declaration**.
 - They are declared using the `CONSTANTS` keyword.
@@ -278,7 +211,7 @@ Here, `company_code` has the fixed value `'SAP'` and cannot be reassigned.
 
 ---
 
-## 4. Comparison Table
+## 5. Comparison Table
 
 | Feature | Static Attribute | Instance Attribute | Constant |
 |---|---|---|---|
@@ -290,22 +223,6 @@ Here, `company_code` has the fixed value `'SAP'` and cannot be reassigned.
 | Object-reference access | `->` | `->` | `->` |
 
 *Access to all attributes also depends on their visibility and the applicable ABAP syntax rules.*
-
----
-
-## 5. Quick Revision
-
-- `CLASS-DATA` → One shared value per class.
-- `DATA` → Separate value for each object.
-- `CONSTANTS` → Fixed value that cannot be reassigned.
-- `=>` → Access a class-level component.
-- `->` → Access an object component.
-
-### Interview Tip
-
-**Q: What is the main difference between static and instance attributes?**
-
-**Answer:** Static attributes belong to the class and share one value across its instances, whereas instance attributes belong to individual objects and maintain separate values.
 
 ---
 
