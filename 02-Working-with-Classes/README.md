@@ -1,6 +1,6 @@
 
 # SAP ABAP OOPs — Local Classes & Attributes
-
+/
 
 ## 1. Local Classes vs. Global Classes
 
@@ -22,7 +22,7 @@ ABAP classes are classified into two types:
 6. Replace the template name with your class name.
 7. Remove `CREATE PRIVATE` if object creation is required from outside the class.
 
----
+
 
 ## 2. Structure of a Class
 
