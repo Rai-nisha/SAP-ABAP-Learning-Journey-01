@@ -255,7 +255,7 @@ Here, `company_code` has the fixed value `'SAP'` and cannot be reassigned.
 
 ---
 
-## 6. Comparison Table
+### Comparison Table
 
 | Feature | Static Attribute | Instance Attribute | Constant |
 |---|---|---|---|
