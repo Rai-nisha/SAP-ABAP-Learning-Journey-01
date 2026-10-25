@@ -271,36 +271,7 @@ Here, `company_code` has the fixed value `'SAP'` and cannot be reassigned.
 ---
 
 
-## 7. Quick Revision Notes
-
-- **Local class:** Used within its defining program.
-- **Global class:** Stored centrally and can be reused.
-- **Definition:** Declares class components.
-- **Implementation:** Contains method logic.
-- **Attribute:** Stores class or object data.
-- `DATA` → Instance attribute.
-- `CLASS-DATA` → Static attribute.
-- `PUBLIC` → General external access.
-- `PROTECTED` → Class and subclass access.
-- `PRIVATE` → Access restricted to the defining class.
-- In Eclipse ADT, use the **Local Types** tab to define local classes inside a global class.
-
----
-
-## 7. Interview Questions
-
-1. What is the difference between local and global classes in ABAP?
-2. What is the purpose of the class definition and implementation?
-3. What are visibility sections in ABAP?
-4. What is the difference between `DATA` and `CLASS-DATA`?
-5. What is a static attribute?
-6. Can two objects have different values for the same instance attribute?
-7. Which visibility section allows access from subclasses?
-8. Where do you define local classes in a global class using Eclipse ADT?
-
----
-
-## 8. References
+## References
 
 - [SAP Learning — ABAP Objects and Local Classes](https://learning.sap.com/)
 - [SAP ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm)
