@@ -1,6 +1,6 @@
 
 # SAP ABAP OOPs — Local Classes & Attributes
-/
+
 
 ## 1. Local Classes vs. Global Classes
 
