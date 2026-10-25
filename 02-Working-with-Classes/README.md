@@ -105,13 +105,12 @@ Attributes are variables that store data or represent the state of a class or it
 
 There are three important types of attributes:
 
-a. Static Attributes
-b. Instance Attributes
-c. Constant Attributes
+- a. Static Attributes
+- b. Instance Attributes
+- c. Constant Attributes
 
----
 
-## a. Static Attributes
+### a. Static Attributes
 
 - Static attributes are **class-level properties**.
 - They are declared using the `CLASS-DATA` keyword.
@@ -119,14 +118,15 @@ c. Constant Attributes
 - Changes to the shared value can be seen by all objects.
 - They can be accessed using the class name or an object reference, subject to visibility rules.
 
-### Syntax
+- - Static is the class level property.
+- Static Attributes can be accessed from the class name as well the object names.
+    - CLASS_NAME⇒ATTR.
+    - LO_OBJ→ATTR.
+- For the static attributes there is only one memory is allocated and it is shared among all the other objects, so if any changes will be made by anyone,
+  then it  will reflect to other objects.
+- Static Attributes are declared using the **CLASS-DATA** keyword.
 
-```abap
-CLASS_NAME=>ATTRIBUTE.
-LO_OBJ->ATTRIBUTE.
-```
 
-**Note:** `=>` is the class component selector, while `->` is the object component selector.
 
 ### Example
 
@@ -141,9 +141,9 @@ lcl_employee=>company_name = 'SAP'.
 
 Here, `company_name` is shared by all instances of `lcl_employee`.
 
----
 
-## b. Instance Attributes
+
+### b. Instance Attributes
 
 - Instance attributes are **object-level properties**.
 - They are declared using the `DATA` keyword inside a class definition.
@@ -181,9 +181,8 @@ Here:
 
 Each object maintains its own `employee_id` value.
 
----
 
-## c. Constant Attributes
+### c. Constant Attributes
 
 - Constants represent **fixed values that cannot be changed after declaration**.
 - They are declared using the `CONSTANTS` keyword.
