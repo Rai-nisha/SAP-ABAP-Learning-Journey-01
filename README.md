@@ -1,10 +1,8 @@
 # SAP-ABAP-Learning-Journey
 ![SAP ABAP](https://img.shields.io/badge/SAP-ABAP-0FA6A6?style=for-the-badge&logo=sap&logoColor=white)
-![ABAP Cloud](https://img.shields.io/badge/ABAP-Cloud-0070F2?style=for-the-badge)
-![Open SQL](https://img.shields.io/badge/Open-SQL-4479A1?style=for-the-badge)
-![OOP ABAP](https://img.shields.io/badge/ABAP-OOP-6A5ACD?style=for-the-badge)
-![SAP ECC](https://img.shields.io/badge/SAP-ECC-009FDA?style=for-the-badge&logo=sap&logoColor=white)
-
+![ABAP on HANA](https://img.shields.io/badge/ABAP_on-HANA-0070F2?style=for-the-badge&logo=sap&logoColor=white)
+![SAP S/4HANA](https://img.shields.io/badge/SAP-S%2F4HANA-00A6A6?style=for-the-badge&logo=sap&logoColor=white)
+![ABAP OOPs](https://img.shields.io/badge/ABAP-OOPs-6A5ACD?style=for-the-badge)
 
 
 Documenting my SAP ABAP learning journey, hands-on coding exercises, ABAP Cloud concepts, CDS views, RAP development.
