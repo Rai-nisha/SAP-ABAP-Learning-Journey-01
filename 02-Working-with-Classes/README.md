@@ -1,6 +1,7 @@
 
 # SAP ABAP OOPs — Local Classes & Attributes
 
+
 ## 1. Local Classes vs. Global Classes
 
 ABAP classes are classified into two types:
@@ -63,6 +64,59 @@ ENDCLASS.
 - `DEFINITION` declares what the class contains.
 - `IMPLEMENTATION` defines how its methods work.
 - Implementation is required when the class has methods that need implementation.
+
+---
+
+## 3. Creating Instances of a Class
+
+### What Is an Instance?
+An **instance** is an object created from a class. A class acts as a blueprint, while an object is an instance of that blueprint.
+
+### Steps to Create an Instance
+1. Declare an object reference using `TYPE REF TO`.
+2. Create an object using `CREATE OBJECT` or `NEW`.
+3. Access attributes and methods using the `->` operator.
+
+### Example Using `CREATE OBJECT`
+
+```abap
+DATA lo_employee TYPE REF TO lcl_employee.
+
+CREATE OBJECT lo_employee.
+```
+
+- `TYPE REF TO` declares an object reference.
+- `CREATE OBJECT` creates an instance of the class.
+- `lo_employee` holds the reference to the created object.
+
+### Example Using `NEW`
+
+```abap
+DATA(lo_employee) = NEW lcl_employee( ).
+```
+
+The `NEW` operator creates an instance and returns its reference.
+
+### Accessing Attributes and Methods
+
+```abap
+lo_employee->employee_id = 101.
+lo_employee->display( ).
+```
+
+- `->` accesses instance attributes and methods.
+- Each object has its own instance attributes.
+
+
+| Keyword / Operator | Purpose |
+|---|---|
+| `TYPE REF TO` | Declares an object reference |
+| `CREATE OBJECT` | Creates an object |
+| `NEW` | Creates an object and returns its reference |
+| `->` | Accesses instance components |
+| `=>` | Accesses static components and constants |
+
+**Remember:** A class is a blueprint, an object is an instance, and an object reference is used to access that object.
 
 ---
 
