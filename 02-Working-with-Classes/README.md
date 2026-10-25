@@ -120,7 +120,7 @@ lo_employee->display( ).
 
 ---
 
-## 3. Visibility Sections
+## 4. Visibility Sections
 
 Visibility sections determine where class components can be accessed.
 
@@ -153,7 +153,7 @@ All declarations must be placed inside a visibility section. Unneeded sections c
 
 ---
 
-## 4. Attributes in ABAP
+## 5. Attributes in ABAP
 
 Attributes are variables that store data or represent the state of a class or its objects.
 
@@ -255,7 +255,7 @@ Here, `company_code` has the fixed value `'SAP'` and cannot be reassigned.
 
 ---
 
-## 5. Comparison Table
+## 6. Comparison Table
 
 | Feature | Static Attribute | Instance Attribute | Constant |
 |---|---|---|---|
@@ -271,7 +271,7 @@ Here, `company_code` has the fixed value `'SAP'` and cannot be reassigned.
 ---
 
 
-## 6. Quick Revision Notes
+## 7. Quick Revision Notes
 
 - **Local class:** Used within its defining program.
 - **Global class:** Stored centrally and can be reused.
