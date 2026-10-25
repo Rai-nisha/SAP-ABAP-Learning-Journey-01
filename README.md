@@ -1,6 +1,9 @@
 # SAP-ABAP-Learning-Journey
-![SAP](https://shields.io)
-![ABAP](https://shields.io)
+![SAP ABAP](https://img.shields.io/badge/SAP-ABAP-0FA6A6?style=for-the-badge&logo=sap&logoColor=white)
+![ABAP Cloud](https://img.shields.io/badge/ABAP-Cloud-0070F2?style=for-the-badge)
+![Open SQL](https://img.shields.io/badge/Open-SQL-4479A1?style=for-the-badge)
+![OOP ABAP](https://img.shields.io/badge/ABAP-OOP-6A5ACD?style=for-the-badge)
+![SAP ECC](https://img.shields.io/badge/SAP-ECC-009FDA?style=for-the-badge&logo=sap&logoColor=white)
 
 
 
