@@ -136,12 +136,11 @@ Here, `company_name` is shared by all instances of `lcl_employee`.
 
 
 ### b. Instance Attributes
-
-- Instance attributes are **object-level properties**.
-- They are declared using the `DATA` keyword inside a class definition.
-- Each object has its own separate value.
-- Changing an instance attribute in one object does not change the corresponding attribute in another object.
-- They are accessed through an object reference, subject to visibility rules.
+- Instance is the object level property.
+- Instance attributes can be accessed by the object names only.
+    - LO_OBJ→ATTR.
+- They are declared using **DATA** keyword.
+- For everyone object different memory is allocated for these attributes.
 
 ### Syntax
 
