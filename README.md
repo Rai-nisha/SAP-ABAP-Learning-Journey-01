@@ -3,6 +3,7 @@
 ![ABAP](https://shields.io)
 
 
+
 Documenting my SAP ABAP learning journey, hands-on coding exercises, ABAP Cloud concepts, CDS views, RAP development.
 
 
