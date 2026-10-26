@@ -107,9 +107,7 @@ lo_employee->display( ).
 - `->` accesses instance attributes and methods.
 - Each object has its own instance attributes.
 
-<h3 style="color: #2F80ED;">
-   Understanding Object References and the `NEW` Operator 
-</h3>
+### 🔹 Understanding Object References and the `NEW` Operator
 
 A reference variable is used to point to an object in memory. It does not contain the object's data directly; it holds a reference that allows the program to access the object.
 
