@@ -108,18 +108,7 @@ lo_employee->display( ).
 - Each object has its own instance attributes.
 
 
-| Keyword / Operator | Purpose |
-|---|---|
-| `TYPE REF TO` | Declares an object reference |
-| `CREATE OBJECT` | Creates an object |
-| `NEW` | Creates an object and returns its reference |
-| `->` | Accesses instance components |
-| `=>` | Accesses static components and constants |
-
-**Remember:** A class is a blueprint, an object is an instance, and an object reference is used to access that object.
-
-
-### Understanding Object References and the `NEW` Operator
+### ** Understanding Object References and the `NEW` Operator **
 
 A reference variable is used to point to an object in memory. It does not contain the object's data directly; it holds a reference that allows the program to access the object.
 
@@ -186,7 +175,7 @@ lo_employee->display( ).
 
 **Important:** The object must exist before you access its components. Accessing an instance through an initial (null) reference can cause a runtime error.
 
-#### Key Takeaway
+#### Key Points
 
 - `TYPE REF TO` declares an object reference.
 - `NEW lcl_employee( )` creates an object and returns its reference.
@@ -194,10 +183,6 @@ lo_employee->display( ).
 - `DATA(lo_employee) = NEW lcl_employee( ).` declares the reference and creates the object in one step.
 - `->` accesses instance components.
 - `=>` accesses static components.
-
-
-
-
 
 ---
 
