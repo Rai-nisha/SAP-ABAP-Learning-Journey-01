@@ -107,8 +107,9 @@ lo_employee->display( ).
 - `->` accesses instance attributes and methods.
 - Each object has its own instance attributes.
 
-
-### ** Understanding Object References and the `NEW` Operator **
+<h3 style="color: #2F80ED;">
+###  Understanding Object References and the `NEW` Operator 
+</h3>
 
 A reference variable is used to point to an object in memory. It does not contain the object's data directly; it holds a reference that allows the program to access the object.
 
@@ -163,15 +164,6 @@ ABAP infers the type of `lo_employee` as `REF TO lcl_employee`.
 | Best suited for | Short, concise code | When the reference is needed before object creation |
 
 Both approaches are valid. You can also use `CREATE OBJECT` to create an object after declaring its reference variable.
-
-#### 5. Accessing Instance Components
-
-After creating the object, use the `->` operator to access its public instance attributes and methods.
-
-```abap
-lo_employee->employee_id = 101.
-lo_employee->display( ).
-```
 
 **Important:** The object must exist before you access its components. Accessing an instance through an initial (null) reference can cause a runtime error.
 
