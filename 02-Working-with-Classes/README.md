@@ -12,8 +12,9 @@
    - [Constant Attributes](#-c-constant-attributes)
    - [Comparison Table](#-comparison-table)
 6. [Defining and Calling Methods](#6-defining-and-calling-methods)
-7. [References](#-references)
-8. [Learning Path](#-learning-path)
+7. [Exception Handling](#7-exception-handling)
+8. [References](#-references)
+9. [Learning Path](#-learning-path)
 
 ---
 
@@ -490,7 +491,7 @@ DATA(result) = connection->get_carrier( ).
 
 ---
 
-## 📘 Exception Handling in ABAP
+## 📘 7. Exception Handling
 
 🔍 **Exception handling in ABAP allows a method to report an error and gives the calling program a chance to handle it instead of terminating the program.**
 
@@ -581,34 +582,6 @@ If the exception is not handled, the program may terminate with a runtime error.
 - Once an exception is raised, the current method stops executing, and control passes to an appropriate exception handler.
 
 **Remember:** `RAISE` raises the exception, `RAISING` declares it, and `CATCH` handles it.
-
----
-## 📘 Exception Handling
-
-🔍 Exceptions help handle errors that occur during method execution.
-
-```abap
-TRY.
-    connection->set_attributes(
-      i_carrier_id = 'LH'
-    ).
-
-  CATCH cx_abap_invalid_value.
-    out->write( `Invalid value` ).
-ENDTRY.
-```
-
-- `TRY` contains code that may raise an exception.
-- `CATCH` handles the specified exception.
-- `RAISE EXCEPTION TYPE` raises an exception inside a method.
-
-### 🔑 Key Takeaways
-
-- `IMPORTING` receives input; `EXPORTING` returns output.
-- `CHANGING` modifies and returns values.
-- `RETURNING` provides one result for direct use in expressions.
-- `->` calls instance methods; `=>` calls static methods.
-- Exception handling helps manage runtime errors.
 
 ---
 
