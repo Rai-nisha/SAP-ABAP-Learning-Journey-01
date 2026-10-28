@@ -414,6 +414,49 @@ ENDCLASS.
 - `METHOD` starts the implementation.
 - `ENDMETHOD` ends the implementation.
 
+
+## 📘 Using `ME` to Access Instance Attributes
+---
+
+### 🔹 What is `ME`?
+
+🔍 `ME` is a built-in reference variable available in instance methods. It refers to the **current object**.
+
+- `ME->attribute` accesses an attribute of the current object.
+- Using `ME` is optional unless needed to resolve naming conflicts.
+- It helps distinguish class attributes from parameters with the same name.
+
+### 💻 Example
+
+```abap
+CLASS lcl_connection DEFINITION.
+  PUBLIC SECTION.
+    DATA carrier_id TYPE string.
+
+    METHODS set_attributes
+      IMPORTING carrier_id TYPE string.
+ENDCLASS.
+
+CLASS lcl_connection IMPLEMENTATION.
+  METHOD set_attributes.
+    me->carrier_id = carrier_id.
+  ENDMETHOD.
+ENDCLASS.
+```
+
+### 🔍 Explanation
+
+In `me->carrier_id = carrier_id`:
+
+- `me->carrier_id` refers to the object's attribute.
+- `carrier_id` refers to the importing parameter.
+- The parameter's value is assigned to the object's attribute.
+
+### 🔑 Key Takeaway
+
+**`ME` refers to the current object and helps distinguish instance attributes from parameters or local variables with the same name.**
+
+
 ### 📘 Calling Methods
 
 - Instance methods use `->`.
