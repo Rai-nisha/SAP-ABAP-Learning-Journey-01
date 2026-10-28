@@ -12,7 +12,7 @@
    - [Constant Attributes](#-c-constant-attributes)
    - [Comparison Table](#-comparison-table)
 6. [Defining and Calling Methods](#6-defining-and-calling-methods)
-7. [Exception Handling](#7-exception-handling)
+7. [Exception Handling](#-7-exception-handling)
 8. [References](#-references)
 9. [Learning Path](#-learning-path)
 
