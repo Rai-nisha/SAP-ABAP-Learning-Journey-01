@@ -416,7 +416,6 @@ ENDCLASS.
 
 
 ## 📘 Using `ME` to Access Instance Attributes
----
 
 ### 🔹 What is `ME`?
 
