@@ -11,7 +11,7 @@
    - [Instance Attributes](#-b-instance-attributes)
    - [Constant Attributes](#-c-constant-attributes)
    - [Comparison Table](#-comparison-table)
-6. [Attributes in ABAP](#-6-Defining-and-Calling-Methods)
+6. [Defining and Calling Methods](#-6-Defining-and-Calling-Methods)
 7. [References](#-references)
 8. [Learning Path](#-learning-path)
 
