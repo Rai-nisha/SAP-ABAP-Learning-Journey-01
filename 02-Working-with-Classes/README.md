@@ -373,6 +373,7 @@ DATA(lv_code) = lcl_employee=>company_code.
 - `METHODS` defines an instance method.
 - `CLASS-METHODS` defines a static method.
 - Every defined method must have an implementation.
+- The signature of a method consists of parameters and exceptions. Each parameter has a name and a type.
 
 ### 🔹 Types of Method Parameters
 
