@@ -11,8 +11,9 @@
    - [Instance Attributes](#-b-instance-attributes)
    - [Constant Attributes](#-c-constant-attributes)
    - [Comparison Table](#-comparison-table)
-6. [References](#-references)
-7. [Learning Path](#-learning-path)
+6. [Attributes in ABAP](#-6.-Defining-and-Calling-Methods)
+7. [References](#-references)
+8. [Learning Path](#-learning-path)
 
 ---
 
@@ -360,6 +361,114 @@ DATA(lv_code) = lcl_employee=>company_code.
 | Object-reference access | `->` | `->` | `->` |
 
 *Access to all attributes also depends on their visibility and the applicable ABAP syntax rules.*
+
+---
+
+## 6. Defining and Calling Methods
+
+### 📘 Method Definition
+
+🔍 A **method** is a block of code inside a class that performs a specific task.
+
+- `METHODS` defines an instance method.
+- `CLASS-METHODS` defines a static method.
+- Every defined method must have an implementation.
+
+### 🔹 Types of Method Parameters
+
+| Parameter | Purpose |
+|---|---|
+| `IMPORTING` | Receives input values. |
+| `EXPORTING` | Returns output values. |
+| `CHANGING` | Receives, modifies, and returns values. |
+| `RETURNING` | Returns a single result. |
+
+### 💻 Example: Defining a Method
+
+```abap
+CLASS lcl_connection DEFINITION.
+  PUBLIC SECTION.
+
+    DATA carrier_id TYPE string.
+
+    METHODS set_attributes
+      IMPORTING
+        i_carrier_id TYPE string.
+
+ENDCLASS.
+```
+
+### 📘 Method Implementation
+
+🔍 The implementation contains the statements that execute when the method is called.
+
+```abap
+CLASS lcl_connection IMPLEMENTATION.
+
+  METHOD set_attributes.
+    carrier_id = i_carrier_id.
+  ENDMETHOD.
+
+ENDCLASS.
+```
+
+- `METHOD` starts the method implementation.
+- `ENDMETHOD` ends the implementation.
+
+### 📘 Calling Methods
+
+🔹 Instance methods use `->`.
+
+🔹 Static methods use `=>`.
+
+```abap
+DATA(connection) = NEW lcl_connection( ).
+
+connection->set_attributes(
+  EXPORTING
+    i_carrier_id = 'LH'
+).
+```
+
+🔍 Here, `connection` is an object reference, and `set_attributes` assigns the carrier ID.
+
+### 📘 Functional Methods
+
+🔍 A **functional method** has a `RETURNING` parameter and returns a result that can be used directly in an expression.
+
+```abap
+METHODS get_carrier
+  RETURNING VALUE(r_carrier) TYPE string.
+```
+
+### 💻 Calling a Functional Method
+
+```abap
+DATA(result) = connection->get_carrier( ).
+```
+
+⚠️ A method can have only one `RETURNING` parameter.
+
+## 📘 Exception Handling
+
+🔍 Exceptions help handle errors that occur during method execution.
+
+```abap
+TRY.
+    connection->set_attributes(
+      EXPORTING
+        i_carrier_id = 'LH'
+    ).
+
+  CATCH cx_abap_invalid_value.
+    out->write( `Invalid value` ).
+
+ENDTRY.
+```
+
+- `TRY` contains the code that may raise an exception.
+- `CATCH` handles the specified exception.
+- `RAISE EXCEPTION TYPE` raises an exception inside a method.
 
 ---
 
