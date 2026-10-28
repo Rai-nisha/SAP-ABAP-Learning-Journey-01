@@ -488,6 +488,101 @@ DATA(result) = connection->get_carrier( ).
 
 ⚠️ A method can have only one `RETURNING` parameter.
 
+---
+
+## 📘 Exception Handling in ABAP
+
+🔍 **Exception handling in ABAP allows a method to report an error and gives the calling program a chance to handle it instead of terminating the program.**
+
+### 🔹 1. What Does `RAISE EXCEPTION TYPE` Mean?
+
+When an error occurs inside a method, you can raise an exception using:
+
+```abap
+RAISE EXCEPTION TYPE cx_abap_invalid_value.
+```
+
+Here:
+- `RAISE EXCEPTION TYPE` raises an exception.
+- `cx_abap_invalid_value` is an exception class.
+- ABAP creates an exception object from that class.
+- The method stops executing at that point.
+
+### 🔹 2. Simple Example
+
+Suppose a method checks whether a carrier ID is empty. If it is empty, the method raises an exception.
+
+💻 **Example:**
+
+```abap
+CLASS lcl_connection DEFINITION.
+  PUBLIC SECTION.
+    METHODS set_carrier
+      IMPORTING i_carrier TYPE string
+      RAISING cx_abap_invalid_value.
+ENDCLASS.
+
+CLASS lcl_connection IMPLEMENTATION.
+  METHOD set_carrier.
+    IF i_carrier IS INITIAL.
+      RAISE EXCEPTION TYPE cx_abap_invalid_value.
+    ENDIF.
+
+    "Executed only if no exception is raised
+  ENDMETHOD.
+ENDCLASS.
+```
+
+🔍 Notice the `RAISING` clause in the method definition. It declares that the method can raise this exception.
+
+### 🔹 3. How Does `TRY ... CATCH` Handle It?
+
+The calling program can handle the exception like this:
+
+💻 **Example:**
+
+```abap
+DATA(connection) = NEW lcl_connection( ).
+
+TRY.
+    connection->set_carrier(
+      i_carrier = ``
+    ).
+
+  CATCH cx_abap_invalid_value.
+    out->write( `Carrier ID cannot be empty.` ).
+ENDTRY.
+```
+
+🔍 **What happens?**
+
+1. **Call the method:** `set_carrier( )` receives an empty value.
+2. **Raise an exception:** `RAISE EXCEPTION TYPE` stops the method.
+3. **Find a matching `CATCH`:** The caller handles the error and displays a message.
+
+### 🔹 4. Three Prerequisites for Handling an Exception
+
+According to the rules in your learning material, the following conditions must be met for the exception to be handled and the program to continue normally:
+
+| Requirement | Meaning |
+|---|---|
+| `RAISING` | The method signature declares the exception. |
+| `TRY ... ENDTRY` | The method call is inside a `TRY` block. |
+| `CATCH` | A matching handler catches the exception. |
+
+If the exception is not handled, the program may terminate with a runtime error.
+
+### 🔑 Key Takeaway
+
+- `RAISE EXCEPTION TYPE` raises an error condition.
+- `RAISING` declares an exception in the method signature.
+- `TRY` contains code that might raise an exception.
+- `CATCH` handles the exception.
+- Once an exception is raised, the current method stops executing, and control passes to an appropriate exception handler.
+
+**Remember:** `RAISE` raises the exception, `RAISING` declares it, and `CATCH` handles it.
+
+---
 ## 📘 Exception Handling
 
 🔍 Exceptions help handle errors that occur during method execution.
