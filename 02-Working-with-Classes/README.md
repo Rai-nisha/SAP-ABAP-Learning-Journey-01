@@ -378,6 +378,116 @@ DATA(lv_code) = lcl_employee=>company_code.
 
 | Parameter | Purpose |
 |---|---|
+| `IMPORTING` | Receives input; read-only inside the method. |
+| `EXPORTING` | Returns output values to the caller. |
+| `CHANGING` | Receives, modifies, and returns values. |
+| `RETURNING` | Returns a single result usable in an expression. |
+
+🔍 `IMPORTING` and `CHANGING` parameters are mandatory by default. Use `OPTIONAL` or `DEFAULT` to make them optional. A method can have only one `RETURNING` parameter, declared using `VALUE(...)`.
+
+### 💻 Example: Defining a Method
+
+```abap
+CLASS lcl_connection DEFINITION.
+  PUBLIC SECTION.
+    DATA carrier_id TYPE string.
+
+    METHODS set_attributes
+      IMPORTING
+        i_carrier_id TYPE string.
+ENDCLASS.
+```
+
+### 📘 Method Implementation
+
+🔍 The implementation contains the statements executed when the method is called.
+
+```abap
+CLASS lcl_connection IMPLEMENTATION.
+  METHOD set_attributes.
+    carrier_id = i_carrier_id.
+  ENDMETHOD.
+ENDCLASS.
+```
+
+- `METHOD` starts the implementation.
+- `ENDMETHOD` ends the implementation.
+
+### 📘 Calling Methods
+
+- Instance methods use `->`.
+- Static methods use `=>`.
+
+```abap
+DATA(connection) = NEW lcl_connection( ).
+
+connection->set_attributes(
+  i_carrier_id = 'LH'
+).
+```
+
+🔍 The object reference `connection` calls `set_attributes`, which assigns the carrier ID.
+
+### 📘 Functional Methods
+
+🔍 A **functional method** has a `RETURNING` parameter and returns a result that can be used directly in an expression.
+
+```abap
+METHODS get_carrier
+  RETURNING VALUE(r_carrier) TYPE string.
+```
+
+💻 **Calling the Method**
+
+```abap
+DATA(result) = connection->get_carrier( ).
+```
+
+⚠️ A method can have only one `RETURNING` parameter.
+
+## 📘 Exception Handling
+
+🔍 Exceptions help handle errors that occur during method execution.
+
+```abap
+TRY.
+    connection->set_attributes(
+      i_carrier_id = 'LH'
+    ).
+
+  CATCH cx_abap_invalid_value.
+    out->write( `Invalid value` ).
+ENDTRY.
+```
+
+- `TRY` contains code that may raise an exception.
+- `CATCH` handles the specified exception.
+- `RAISE EXCEPTION TYPE` raises an exception inside a method.
+
+### 🔑 Key Takeaways
+
+- `IMPORTING` receives input; `EXPORTING` returns output.
+- `CHANGING` modifies and returns values.
+- `RETURNING` provides one result for direct use in expressions.
+- `->` calls instance methods; `=>` calls static methods.
+- Exception handling helps manage runtime errors.
+
+
+---
+## 6. Defining and Calling Methods
+
+### 📘 Method Definition
+
+🔍 A **method** is a block of code inside a class that performs a specific task.
+
+- `METHODS` defines an instance method.
+- `CLASS-METHODS` defines a static method.
+- Every defined method must have an implementation.
+
+### 🔹 Types of Method Parameters
+
+| Parameter | Purpose |
+|---|---|
 | `IMPORTING` | Receives input values. |
 | `EXPORTING` | Returns output values. |
 | `CHANGING` | Receives, modifies, and returns values. |
