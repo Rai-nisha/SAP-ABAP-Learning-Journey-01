@@ -11,10 +11,9 @@
    - [Instance Attributes](#-b-instance-attributes)
    - [Constant Attributes](#-c-constant-attributes)
    - [Comparison Table](#-comparison-table)
-6. [Defining and Calling Methods](#-6-defining-and-calling-methods)
-7. [Defining and Calling Methods](#6-defining-and-calling-methods)
-8. [References](#-references)
-9. [Learning Path](#-learning-path)
+6. [Defining and Calling Methods](#6-defining-and-calling-methods)
+7. [References](#-references)
+8. [Learning Path](#-learning-path)
 
 ---
 
