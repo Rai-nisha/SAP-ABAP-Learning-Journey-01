@@ -14,8 +14,9 @@
 6. [Defining and Calling Methods](#6-defining-and-calling-methods)
 7. [Exception Handling](#-7-exception-handling)
 8. [Using Encapsulation to Ensure Consistency](#-8-using-encapsulation-to-ensure-consistency)
-9. [References](#-references)
-10. [Learning Path](#-learning-path)
+9. [Constructor](#-9-constructor)
+10. [References](#-references)
+11. [Learning Path](#-learning-path)
 
 ---
 
