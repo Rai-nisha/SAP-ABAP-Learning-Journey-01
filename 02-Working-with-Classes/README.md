@@ -857,6 +857,504 @@ Use encapsulation to ensure that an object's data remains consistent and valid t
 
 ---
 
+
+## 📘 9. Using Constructors in ABAP
+
+A constructor is a special method that the ABAP runtime system calls automatically to initialize an object or a class.
+
+There are two types of constructors in ABAP:
+
+1. **Instance Constructor** – Initializes every new object.
+2. **Static Constructor (Class Constructor)** – Initializes the class only once.
+
+---
+
+### 📘 1. Instance Constructor
+
+### 🔹 Why Do We Need an Instance Constructor?
+
+Let's continue with the example of `lcl_connection`.
+
+Suppose our class has two attributes:
+
+- `carrier_id`
+- `connection_id`
+
+We created a method called `set_attributes( )` to assign values.
+
+However, there are two problems.
+
+### 🔹 Problem 1: Object Can Be Created Without Values
+
+```abap
+DATA(connection) = NEW lcl_connection( ).
+```
+
+The object is created, but both attributes may contain initial values.
+
+### 🔹 Problem 2: Attributes Can Be Changed Multiple Times
+
+```abap
+connection->set_attributes(
+  iv_carrier_id    = 'LH'
+  iv_connection_id = '0400'
+).
+
+connection->set_attributes(
+  iv_carrier_id    = 'AA'
+  iv_connection_id = '0017'
+).
+```
+
+The same object's values can be changed repeatedly.
+
+**Solution:** Use an instance constructor to initialize the object during creation.
+
+### 🔹 What Is an Instance Constructor?
+
+An instance constructor is a special method named `CONSTRUCTOR`.
+
+It is automatically executed whenever a new object (instance) is created.
+
+### 🔹 How an Instance Constructor Works
+
+```text
+NEW lcl_connection( )
+          |
+          v
+    CONSTRUCTOR( )
+          |
+          v
+  Initialize Attributes
+          |
+          v
+      Object Ready
+```
+
+### 🔹 Step 1: Class Definition
+
+```abap
+CLASS lcl_connection DEFINITION.
+
+  PUBLIC SECTION.
+
+    METHODS constructor
+      IMPORTING
+        iv_carrier_id    TYPE /dmo/carrier_id
+        iv_connection_id TYPE /dmo/connection_id.
+
+  PRIVATE SECTION.
+
+    DATA:
+      carrier_id    TYPE /dmo/carrier_id,
+      connection_id TYPE /dmo/connection_id.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+- `CONSTRUCTOR` is the reserved name for an instance constructor.
+- `IMPORTING` receives values when an object is created.
+- Attributes are PRIVATE, so external programs cannot directly modify them.
+
+### 🔹 Step 2: Class Implementation
+
+```abap
+CLASS lcl_connection IMPLEMENTATION.
+
+  METHOD constructor.
+
+    carrier_id    = iv_carrier_id.
+    connection_id = iv_connection_id.
+
+  ENDMETHOD.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+The constructor receives values and assigns them to the private attributes.
+
+### 🔹 Step 3: Create an Object
+
+```abap
+DATA(connection) = NEW lcl_connection(
+  iv_carrier_id    = 'LH'
+  iv_connection_id = '0400'
+).
+```
+
+The constructor is called automatically when the object is created.
+
+You do not call `constructor( )` explicitly.
+
+---
+
+### 🔹 Step 4: Add Validation to the Constructor
+
+What if someone tries to create an object with empty values?
+
+```abap
+DATA(connection) = NEW lcl_connection(
+  iv_carrier_id    = ''
+  iv_connection_id = ''
+).
+```
+
+We should reject this object.
+
+We can perform a consistency check inside the constructor and raise an exception if the values are initial.
+
+### 💻 Class Definition
+
+```abap
+CLASS lcl_connection DEFINITION.
+
+  PUBLIC SECTION.
+
+    METHODS constructor
+      IMPORTING
+        iv_carrier_id    TYPE /dmo/carrier_id
+        iv_connection_id TYPE /dmo/connection_id
+      RAISING cx_abap_invalid_value.
+
+  PRIVATE SECTION.
+
+    DATA:
+      carrier_id    TYPE /dmo/carrier_id,
+      connection_id TYPE /dmo/connection_id.
+
+ENDCLASS.
+```
+
+### 💻 Class Implementation
+
+```abap
+CLASS lcl_connection IMPLEMENTATION.
+
+  METHOD constructor.
+
+    IF iv_carrier_id IS INITIAL OR
+       iv_connection_id IS INITIAL.
+
+      RAISE EXCEPTION TYPE cx_abap_invalid_value.
+
+    ENDIF.
+
+    carrier_id    = iv_carrier_id.
+    connection_id = iv_connection_id.
+
+  ENDMETHOD.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+- If either value is initial, an exception is raised.
+- If both values are provided, they are assigned to the attributes.
+- An invalid object is not successfully created.
+
+---
+
+### 🔹 Step 5: Handle the Exception During Object Creation
+
+Whenever a constructor can raise an exception, handle it using `TRY...CATCH`.
+
+```abap
+TRY.
+
+    DATA(connection) = NEW lcl_connection(
+      iv_carrier_id    = 'LH'
+      iv_connection_id = '0400'
+    ).
+
+  CATCH cx_abap_invalid_value.
+
+    out->write( 'Invalid connection details!' ).
+
+ENDTRY.
+```
+
+⚠️ **Important Points**
+
+1. The constructor runs automatically during object creation.
+2. You cannot call the constructor explicitly like a normal method.
+3. It executes exactly once for each successfully created instance.
+4. It can have IMPORTING parameters.
+5. It can raise exceptions.
+6. ABAP allows only one instance constructor per class.
+
+⚠️ A constructor alone does not prevent later changes. To prevent unrestricted modification, keep attributes PRIVATE and avoid public methods that allow unrestricted changes.
+
+---
+
+### 🔹 Step 6: Initialize a Static Counter
+
+Suppose you want to count how many connection objects have been created.
+
+You can use a static attribute:
+
+```abap
+CLASS-DATA conn_counter TYPE i.
+```
+
+Increment it inside the instance constructor:
+
+```abap
+conn_counter = conn_counter + 1.
+```
+
+🔍 **Explanation**
+
+The instance constructor executes for every new object.
+
+For example:
+
+```abap
+DATA(connection1) = NEW lcl_connection(
+  iv_carrier_id    = 'LH'
+  iv_connection_id = '0400'
+).
+
+DATA(connection2) = NEW lcl_connection(
+  iv_carrier_id    = 'AA'
+  iv_connection_id = '0017'
+).
+```
+
+After these two successful creations, `conn_counter` becomes `2`.
+
+---
+
+### 📘 2. Static Constructor (Class Constructor)
+
+## 🔹 What Is a Static Constructor?
+
+A static constructor is a special method named `CLASS_CONSTRUCTOR`.
+
+It is automatically executed only once when the class is first accessed during program execution.
+
+Unlike the instance constructor, it does not execute every time you create a new object.
+
+### 🔹 Real-Life Example
+
+Imagine a company application.
+
+Before employees start using the application, the system needs to load some common configuration:
+
+- Company name
+- Default currency
+- Tax settings
+
+These settings need to be initialized only once, not every time a new employee object is created.
+
+This is where a static constructor is useful.
+
+## 🔹 How Does a Static Constructor Work?
+
+### 💻 Class Definition
+
+```abap
+CLASS lcl_connection DEFINITION.
+
+  PUBLIC SECTION.
+
+    CLASS-DATA conn_counter TYPE i.
+
+    CLASS-METHODS class_constructor.
+
+ENDCLASS.
+```
+
+### 💻 Implementation
+
+```abap
+CLASS lcl_connection IMPLEMENTATION.
+
+  METHOD class_constructor.
+
+    conn_counter = 0.
+
+  ENDMETHOD.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+- `CLASS-METHODS` defines a static method.
+- `class_constructor` is the reserved name.
+- `conn_counter` is initialized to zero.
+- The system calls this method automatically.
+
+---
+
+### 🔹 When Does the Static Constructor Execute?
+
+The static constructor executes when the class is first accessed.
+
+Examples:
+
+#### 1. First Object Creation
+
+```abap
+DATA(connection) = NEW lcl_connection( ).
+```
+
+#### 2. First Call of a Static Method
+
+```abap
+lcl_connection=>some_static_method( ).
+```
+
+#### 3. First Access to a Public Static Attribute
+
+```abap
+DATA(count) = lcl_connection=>conn_counter.
+```
+
+In each case, the class constructor executes before the operation that first accesses the class.
+
+### 🔹 Static Constructor Execution
+
+```text
+First Access to the Class
+          |
+          v
+  CLASS_CONSTRUCTOR( )
+          |
+          v
+    Class Initialized
+          |
+          v
+   Subsequent Accesses
+          |
+          v
+ Constructor Does Not Run Again
+```
+
+## 🔹 Rules of Static Constructor
+
+| Property | Static Constructor |
+|---|---|
+| Method name | `CLASS_CONSTRUCTOR` |
+| Declaration | `CLASS-METHODS` |
+| Execution | Once per class per internal session |
+| Parameters | Not allowed |
+| Exceptions | Not allowed |
+| Purpose | Initialize static attributes |
+
+⚠️ Unlike an instance constructor, a static constructor cannot have IMPORTING, EXPORTING, CHANGING parameters or a RAISING clause.
+
+---
+
+### 📘 3. Instance Constructor vs Static Constructor
+
+| Feature | Instance Constructor | Static Constructor |
+|---|---|---|
+| Method name | `CONSTRUCTOR` | `CLASS_CONSTRUCTOR` |
+| Declaration | `METHODS` | `CLASS-METHODS` |
+| Execution | Every new instance | Once per class |
+| Parameters | IMPORTING allowed | No parameters |
+| Exceptions | Allowed | Not allowed |
+| Main purpose | Initialize object attributes | Initialize class-level data |
+
+### 🔍 Easy Way to Remember
+
+**Instance Constructor**
+
+Every object
+
+Creates and initializes individual objects.
+
+**Static Constructor**
+
+Once per class
+
+Initializes shared class-level data.
+
+---
+
+### 📘 4. Important ABAP Syntax to Remember
+
+### 🔹 Instance Constructor
+
+```abap
+METHODS constructor
+  IMPORTING
+    iv_value TYPE i.
+```
+
+### 🔹 Static Constructor
+
+```abap
+CLASS-METHODS class_constructor.
+```
+
+### 🔹 Creating an Object Using NEW
+
+```abap
+DATA(object) = NEW lcl_connection(
+  iv_carrier_id    = 'LH'
+  iv_connection_id = '0400'
+).
+```
+
+⚠️ **Important:** You pass constructor parameters directly inside `NEW`. You do not use the `EXPORTING` keyword.
+
+---
+
+### 📘 5. Important Interview Questions
+
+### 🔹 Q1. What Is a Constructor in ABAP?
+
+A constructor is a special method that is automatically called by the ABAP runtime system to initialize an object or a class.
+
+### 🔹 Q2. What Is the Difference Between an Instance and a Static Constructor?
+
+An instance constructor initializes every new object, whereas a static constructor initializes the class only once when it is first accessed.
+
+### 🔹 Q3. Can a Static Constructor Have Parameters?
+
+No. A static constructor cannot have parameters or exceptions.
+
+### 🔹 Q4. Can We Call a Constructor Explicitly?
+
+No. The ABAP runtime system calls the constructor automatically.
+
+### 🔹 Q5. Why Do We Use a Constructor?
+
+Constructors are used to initialize attributes, validate initial values, and ensure that objects start in a consistent state.
+
+---
+
+# 🔑 Key Takeaways
+
+1. A constructor is called automatically by the ABAP runtime.
+2. `CONSTRUCTOR` initializes every new object.
+3. `CLASS_CONSTRUCTOR` initializes the class once.
+4. Instance constructors can receive IMPORTING parameters.
+5. Static constructors cannot have parameters or exceptions.
+6. Use instance constructors to validate initial object data.
+7. Use static constructors to initialize static attributes.
+8. Use `TRY...CATCH` when an instance constructor raises exceptions.
+
+---
+
+## 🔍 Quick Revision
+
+**Instance Constructor = Every Object**
+
+**Static Constructor = Once Per Class**
+
+Use constructors to initialize data and maintain consistency in ABAP Object-Oriented Programming.
+
+
+---
+
 ## 📚 References
 
 - [SAP Learning — ABAP Objects and Local Classes](https://learning.sap.com/)
