@@ -13,8 +13,9 @@
    - [Comparison Table](#-comparison-table)
 6. [Defining and Calling Methods](#6-defining-and-calling-methods)
 7. [Exception Handling](#-7-exception-handling)
-8. [References](#-references)
-9. [Learning Path](#-learning-path)
+8. [Using Encapsulation to Ensure Consistency](#-8-using-encapsulation-to-ensure-consistency)
+9. [References](#-references)
+10. [Learning Path](#-learning-path)
 
 ---
 
@@ -584,6 +585,274 @@ If the exception is not handled, the program may terminate with a runtime error.
 **Remember:** `RAISE` raises the exception, `RAISING` declares it, and `CATCH` handles it.
 
 ---
+
+
+## 📘 8. Using Encapsulation to Ensure Consistency
+
+### 📘 1. What is Encapsulation?
+
+Encapsulation means protecting the data of a class by restricting direct access to its attributes and allowing access through methods.
+
+In simple words:
+
+- Attributes store the object's data.
+- Methods control how that data can be accessed or modified.
+- The class decides whether the new values are valid or not.
+
+### 🔹 Real-Life Example
+
+Think about a bank account.
+
+- Account Balance = ₹10,000
+- Withdrawal Amount = ₹15,000
+
+Should the bank allow this withdrawal?
+
+No! The bank checks whether sufficient balance is available before allowing the withdrawal.
+
+You cannot directly change your account balance. You must use the withdrawal process provided by the bank.
+
+This is **Encapsulation**.
+
+### 🔹 Without Encapsulation
+
+```abap
+balance = -5000.
+```
+
+The balance can be changed directly, potentially resulting in an invalid value.
+
+### 🔹 With Encapsulation
+
+```abap
+withdraw( 15000 ).
+```
+
+The method checks whether sufficient balance is available before allowing the withdrawal.
+
+---
+
+## 📘 2. Understanding Encapsulation in SAP ABAP
+
+Let's take the example from the SAP course.
+
+We have a class called `lcl_connection`.
+
+It contains two attributes:
+
+| Attribute | Description | Example |
+|---|---|---|
+| `carrier_id` | Airline ID | LH |
+| `connection_id` | Flight connection number | 0400 |
+
+These two values represent a flight connection.
+
+Now imagine someone changes the values directly:
+
+```abap
+connection->carrier_id = 'XX'.
+connection->connection_id = '9999'.
+```
+
+The problem is that this combination might not represent a valid flight connection.
+
+To prevent this, we use encapsulation.
+
+### 🔹 Step 1: Make Attributes PRIVATE
+
+```abap
+CLASS lcl_connection DEFINITION.
+
+  PRIVATE SECTION.
+
+    DATA:
+      carrier_id    TYPE /dmo/carrier_id,
+      connection_id TYPE /dmo/connection_id.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+- `PRIVATE` restricts direct access to attributes from outside the class.
+- Only methods belonging to the class can access these attributes directly.
+- External programs cannot directly read or modify them.
+
+### 🔹 Step 2: Create a PUBLIC Method
+
+```abap
+CLASS lcl_connection DEFINITION.
+
+  PUBLIC SECTION.
+
+    METHODS set_attributes
+      IMPORTING
+        iv_carrier_id    TYPE /dmo/carrier_id
+        iv_connection_id TYPE /dmo/connection_id.
+
+  PRIVATE SECTION.
+
+    DATA:
+      carrier_id    TYPE /dmo/carrier_id,
+      connection_id TYPE /dmo/connection_id.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+- `set_attributes` is PUBLIC.
+- `carrier_id` is PRIVATE.
+- `connection_id` is PRIVATE.
+
+The external program can call the method but cannot directly modify the attributes.
+
+### 🔹 Step 3: Implement the Method
+
+```abap
+CLASS lcl_connection IMPLEMENTATION.
+
+  METHOD set_attributes.
+
+    carrier_id    = iv_carrier_id.
+    connection_id = iv_connection_id.
+
+  ENDMETHOD.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+The method receives values through IMPORTING parameters and assigns them to the private attributes.
+
+The class now controls how its attributes are updated.
+
+⚠️ **Note:** In a real application, validation logic should be added before assigning values to ensure that the flight connection is valid.
+
+---
+
+## 📘 3. Two Ways to Restrict Attribute Access
+
+SAP ABAP provides two approaches to restrict access to attributes.
+
+### 🔹 Option 1: READ-ONLY
+
+You can keep an attribute in the PUBLIC SECTION and add `READ-ONLY`.
+
+```abap
+CLASS lcl_connection DEFINITION.
+
+  PUBLIC SECTION.
+
+    DATA carrier_id TYPE /dmo/carrier_id READ-ONLY.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+| Operation | Allowed? |
+|---|---|
+| Read attribute outside the class | Yes |
+| Modify attribute outside the class | No |
+| Modify attribute inside the class | Yes |
+
+**Simple Meaning:** Everyone can see the value, but only the class can change it.
+
+⚠️ **Important:** Addition `READ-ONLY` is allowed only in the PUBLIC SECTION.
+
+### 🔹 Option 2: PRIVATE
+
+Move the attribute into the PRIVATE SECTION.
+
+```abap
+CLASS lcl_connection DEFINITION.
+
+  PRIVATE SECTION.
+
+    DATA carrier_id TYPE /dmo/carrier_id.
+
+ENDCLASS.
+```
+
+🔍 **Explanation**
+
+| Operation | Allowed? |
+|---|---|
+| Read attribute outside the class | No |
+| Modify attribute outside the class | No |
+| Read attribute inside the class | Yes |
+| Modify attribute inside the class | Yes |
+
+**Simple Meaning:** Nobody outside the class can directly access the attribute.
+
+---
+
+## 📘 4. PUBLIC vs PROTECTED vs PRIVATE
+
+These are called visibility sections in ABAP.
+
+| Visibility | Meaning |
+|---|---|
+| `PUBLIC` | Accessible from outside and inside the class. |
+| `PROTECTED` | Accessible inside the class and its subclasses. |
+| `PRIVATE` | Accessible only inside the same class. |
+
+### 🔹 Visibility Overview
+
+```abap
+CLASS lcl_example DEFINITION.
+
+  PUBLIC SECTION.
+    " Accessible from outside and inside the class
+
+  PROTECTED SECTION.
+    " Accessible inside the class and its subclasses
+
+  PRIVATE SECTION.
+    " Accessible only inside the same class
+
+ENDCLASS.
+```
+
+---
+
+## 📘 5. Important Interview Question
+
+### 🔹 Q. Why is Encapsulation Important in OOP?
+
+**Answer:**
+
+Encapsulation protects the internal data of a class by restricting direct access to its attributes. It allows data modification through methods, where validation can be performed. This maintains data consistency and prevents invalid changes.
+
+### 🔹 Q. What is the Difference Between PRIVATE and READ-ONLY?
+
+**Answer:**
+
+`PRIVATE` prevents external programs from directly reading or modifying an attribute.
+
+`READ-ONLY` allows external programs to read the attribute but prevents them from modifying it.
+
+---
+
+## 🔑 Key Takeaways
+
+- Encapsulation means protecting data and controlling access.
+- Attributes store data, while methods control how data is accessed or modified.
+- `PRIVATE` prevents direct external access.
+- `READ-ONLY` allows external reading but prevents external modification.
+- Public methods can be used to modify private attributes.
+- Validation inside methods helps maintain data consistency.
+- Encapsulation is one of the fundamental principles of Object-Oriented Programming.
+
+---
+
+## 🔍 Quick Revision
+
+**Encapsulation = Private Data + Public Methods + Data Validation**
+
+Use encapsulation to ensure that an object's data remains consistent and valid throughout its lifecycle.
 
 ---
 
