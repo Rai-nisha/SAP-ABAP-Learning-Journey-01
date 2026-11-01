@@ -632,7 +632,7 @@ The method checks whether sufficient balance is available before allowing the wi
 
 ---
 
-## 📘 2. Understanding Encapsulation in SAP ABAP
+### 📘 2. Understanding Encapsulation in SAP ABAP
 
 Let's take the example from the SAP course.
 
@@ -732,7 +732,7 @@ The class now controls how its attributes are updated.
 
 ---
 
-## 📘 3. Two Ways to Restrict Attribute Access
+### 📘 3. Two Ways to Restrict Attribute Access
 
 SAP ABAP provides two approaches to restrict access to attributes.
 
@@ -789,7 +789,7 @@ ENDCLASS.
 
 ---
 
-## 📘 4. PUBLIC vs PROTECTED vs PRIVATE
+### 📘 4. PUBLIC vs PROTECTED vs PRIVATE
 
 These are called visibility sections in ABAP.
 
@@ -818,7 +818,7 @@ ENDCLASS.
 
 ---
 
-## 📘 5. Important Interview Question
+### 📘 5. Important Interview Question
 
 ### 🔹 Q. Why is Encapsulation Important in OOP?
 
@@ -836,7 +836,7 @@ Encapsulation protects the internal data of a class by restricting direct access
 
 ---
 
-## 🔑 Key Takeaways
+### 🔑 Key Takeaways
 
 - Encapsulation means protecting data and controlling access.
 - Attributes store data, while methods control how data is accessed or modified.
@@ -848,7 +848,7 @@ Encapsulation protects the internal data of a class by restricting direct access
 
 ---
 
-## 🔍 Quick Revision
+### 🔍 Quick Revision
 
 **Encapsulation = Private Data + Public Methods + Data Validation**
 
