@@ -871,7 +871,7 @@ There are two types of constructors in ABAP:
 
 ### 📘 1. Instance Constructor
 
-### 🔹 Why Do We Need an Instance Constructor?
+#### 🔹 Why Do We Need an Instance Constructor?
 
 Let's continue with the example of `lcl_connection`.
 
@@ -1309,23 +1309,23 @@ DATA(object) = NEW lcl_connection(
 
 ### 📘 5. Important Interview Questions
 
-### 🔹 Q1. What Is a Constructor in ABAP?
+#### 🔹 Q1. What Is a Constructor in ABAP?
 
 A constructor is a special method that is automatically called by the ABAP runtime system to initialize an object or a class.
 
-### 🔹 Q2. What Is the Difference Between an Instance and a Static Constructor?
+#### 🔹 Q2. What Is the Difference Between an Instance and a Static Constructor?
 
 An instance constructor initializes every new object, whereas a static constructor initializes the class only once when it is first accessed.
 
-### 🔹 Q3. Can a Static Constructor Have Parameters?
+#### 🔹 Q3. Can a Static Constructor Have Parameters?
 
 No. A static constructor cannot have parameters or exceptions.
 
-### 🔹 Q4. Can We Call a Constructor Explicitly?
+#### 🔹 Q4. Can We Call a Constructor Explicitly?
 
 No. The ABAP runtime system calls the constructor automatically.
 
-### 🔹 Q5. Why Do We Use a Constructor?
+#### 🔹 Q5. Why Do We Use a Constructor?
 
 Constructors are used to initialize attributes, validate initial values, and ensure that objects start in a consistent state.
 
