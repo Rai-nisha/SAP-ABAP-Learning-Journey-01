@@ -1,7 +1,15 @@
+# 📘 SAP ABAP - Reading Data from the Database
 
-# 📘 Investigating a Table Definition in SAP ABAP
+## 📚 Table of Contents
 
-## 🔹 1. What is a Database Table?
+1. [Investigating a Table Definition](#-investigating-a-table-definition)
+
+
+---
+
+## 📘 Investigating a Table Definition in SAP ABAP
+
+### 🔹 1. What is a Database Table?
 
 A database table is used to store data in rows and columns.
 
@@ -21,7 +29,7 @@ A database table is used to store data in rows and columns.
 
 ---
 
-## 🔹 2. What is a Relational Database?
+### 🔹 2. What is a Relational Database?
 
 A relational database stores information in multiple tables that are connected through common fields.
 
@@ -47,7 +55,7 @@ For example, flight number `100` belongs to American Airlines because its airlin
 
 ---
 
-## 🔹 3. What is a Database Table Key?
+### 🔹 3. What is a Database Table Key?
 
 A key is a field or combination of fields that uniquely identifies a record in a database table.
 
@@ -74,7 +82,7 @@ Here, `Employee ID` is the key because every employee has a unique ID.
 
 ---
 
-## 🔹 4. Database-Independent Table Definition
+### 🔹 4. Database-Independent Table Definition
 
 Earlier, SAP supported different database management systems, such as:
 
@@ -87,7 +95,7 @@ Each database system had its own way of defining database objects.
 
 SAP introduced the ABAP Dictionary to define database tables independently of the underlying database system.
 
-### How to Create a Table in SAP?
+#### How to Create a Table in SAP?
 
 Use transaction code `SE11` (ABAP Dictionary).
 
@@ -106,7 +114,7 @@ A developer can define:
 
 ---
 
-## 🔹 5. What is Client-Specific Data?
+### 🔹 5. What is Client-Specific Data?
 
 An SAP system can contain multiple clients.
 
@@ -137,7 +145,7 @@ Each client can maintain its own business data.
 
 ---
 
-## 🔹 6. What is MANDT?
+### 🔹 6. What is MANDT?
 
 `MANDT` is the standard SAP field used to identify a client.
 
@@ -153,7 +161,7 @@ Examples:
 
 ---
 
-## 🔹 7. What is Cross-Client?
+### 🔹 7. What is Cross-Client?
 
 In SAP, the table definition is cross-client, but the data stored in the table can be client-specific.
 
@@ -173,7 +181,7 @@ Suppose we create a custom table named `ZEMPLOYEE`.
 
 ---
 
-## 🔹 8. How Does ABAP SQL Handle Clients?
+### 🔹 8. How Does ABAP SQL Handle Clients?
 
 ABAP SQL automatically handles client filtering when accessing client-dependent tables using normal client-dependent access.
 
@@ -199,7 +207,7 @@ WHERE mandt = '100'
 
 ---
 
-## 🔹 9. Client-Dependent vs Client-Independent Tables
+### 🔹 9. Client-Dependent vs Client-Independent Tables
 
 | Client-Dependent Table | Client-Independent Table |
 |---|---|
