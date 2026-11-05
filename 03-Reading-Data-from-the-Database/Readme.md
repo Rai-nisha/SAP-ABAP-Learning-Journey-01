@@ -1,4 +1,4 @@
-# 📘 SAP ABAP - Reading Data from the Database
+# 📘 Reading Data from the Database
 
 ## 📚 Table of Contents
 
