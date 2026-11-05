@@ -7,7 +7,7 @@
 
 ---
 
-## 📘 Investigating a Table Definition in SAP ABAP
+## 📘 Investigating a Table Definition
 
 ### 🔹 1. What is a Database Table?
 
