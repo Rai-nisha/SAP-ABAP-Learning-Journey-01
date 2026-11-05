@@ -116,7 +116,47 @@ A developer can define:
 
 ---
 
-### 🔹 5. What is Client-Specific Data?
+### 🔹 5. Database Table Editor in ADT (Eclipse)
+
+ADT (ABAP Development Tools) provides a dedicated editor in Eclipse for creating, viewing, and modifying database table definitions.
+
+Instead of using only SAP GUI transaction `SE11`, developers can work with database tables directly in Eclipse.
+
+#### What Can We Define Using the ADT Table Editor?
+
+- Table Name
+- Field Names
+- Data Types
+- Data Elements
+- Key Fields
+- Technical Properties
+
+#### How to Create a Database Table in ADT?
+
+1. Open Eclipse.
+2. Open your ABAP Project.
+3. Navigate to your package.
+4. Right-click the package.
+5. Select **New → Other ABAP Repository Object**.
+6. Search for **Database Table**.
+7. Enter the table name and create the object.
+8. Define the required fields and properties.
+
+#### ADT vs SAP GUI (SE11)
+
+| ADT (Eclipse) | SAP GUI (SE11) |
+|---|---|
+| Provides a table editor in Eclipse. | Provides a table editor in SAP GUI. |
+| Part of ABAP Development Tools. | Part of ABAP Dictionary. |
+| Used to create and maintain table definitions. | Used to create and maintain table definitions. |
+
+🔍 Both tools allow ABAP developers to work with database table definitions.
+
+🔑 **Key Point:** ADT provides a dedicated editor for database table definitions, making it possible to develop and maintain tables directly in Eclipse.
+
+---
+
+### 🔹 6. What is Client-Specific Data?
 
 An SAP system can contain multiple clients.
 
@@ -147,7 +187,7 @@ Each client can maintain its own business data.
 
 ---
 
-### 🔹 6. What is MANDT?
+### 🔹 7. What is MANDT?
 
 `MANDT` is the standard SAP field used to identify a client.
 
@@ -163,7 +203,7 @@ Examples:
 
 ---
 
-### 🔹 7. What is Cross-Client?
+### 🔹 8. What is Cross-Client?
 
 In SAP, the table definition is cross-client, but the data stored in the table can be client-specific.
 
@@ -183,7 +223,7 @@ Suppose we create a custom table named `ZEMPLOYEE`.
 
 ---
 
-### 🔹 8. How Does ABAP SQL Handle Clients?
+### 🔹 9. How Does ABAP SQL Handle Clients?
 
 ABAP SQL automatically handles client filtering when accessing client-dependent tables using normal client-dependent access.
 
@@ -209,7 +249,7 @@ WHERE mandt = '100'
 
 ---
 
-### 🔹 9. Client-Dependent vs Client-Independent Tables
+### 🔹 10. Client-Dependent vs Client-Independent Tables
 
 | Client-Dependent Table | Client-Independent Table |
 |---|---|
