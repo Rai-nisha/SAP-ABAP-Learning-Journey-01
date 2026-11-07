@@ -3,8 +3,9 @@
 ## 📚 Table of Contents
 
 1. [Investigating a Table Definition](#-investigating-a-table-definition)
-2. [Implementing Basic SELECT statement](#-implementing-basic-select-statement)
-3. [Working with CDS Views](#-working-with-cds-views)
+    - [1 Database Table](#-1-what-is-a-database-table?)
+3. [Implementing Basic SELECT statement](#-implementing-basic-select-statement)
+4. [Working with CDS Views](#-working-with-cds-views)
 
 
 ---
