@@ -5,6 +5,7 @@
 1. [Investigating a Table Definition](#-investigating-a-table-definition)
     - [Database Table](#-1-what-is-a-database-table)
     - [Relational Database](#2-what-is-a-relational-database)
+    - [Relational Database](#2-what-is-a-relational-database)
 3. [Implementing Basic SELECT statement](#-implementing-basic-select-statement)
 4. [Working with CDS Views](#-working-with-cds-views)
 
