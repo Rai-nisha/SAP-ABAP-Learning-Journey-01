@@ -630,11 +630,11 @@ ENDIF.
 | SY-SUBRC = 4 | Empty result. |
 
 ---
---
---
+---
 ## 📘 Working with CDS Views.
 
----
+
+
 ---
 
 ## 🔹 Interview Questions
