@@ -252,10 +252,9 @@ All declarations must be placed inside a visibility section. Unneeded sections c
 Attributes are variables that store data or represent the state of a class or its objects.
 
 There are three important types of attributes:
-
-- 🔹 Static Attributes
-- 🔹 Instance Attributes
-- 🔹 Constant Attributes
+🔹 Static Attributes
+🔹 Instance Attributes
+🔹 Constant Attributes
 
 ---
 
@@ -267,6 +266,7 @@ There are three important types of attributes:
   - `LO_OBJ->ATTR`
 - For the static attributes there is only one memory is allocated and it is shared among all the other objects, so if any changes will be made by anyone, then it will reflect to other objects.
 - Static Attributes are declared using the **`CLASS-DATA`** keyword.
+-  Every instance of the class—and any subclasses—shares the exact same static attribute. Updating the value in one object immediately reflects across all other objects and the class itself
 
 #### 💻 Example
 
