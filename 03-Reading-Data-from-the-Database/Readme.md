@@ -630,18 +630,11 @@ ENDIF.
 | SY-SUBRC = 4 | Empty result. |
 
 ---
+--
+--
+## 📘 Working with CDS Views.
 
 ---
-
-## 🔑 Final Note
-
-The SELECT statement is one of the most important concepts in ABAP development.
-
-It is used in reports, ALV programs, Module Pool programs, data retrieval, and many other SAP applications.
-
-Understanding SELECT, WHERE, INTO, and SY-SUBRC provides a strong foundation for learning advanced ABAP SQL concepts.
-
-
 ---
 
 ## 🔹 Interview Questions
