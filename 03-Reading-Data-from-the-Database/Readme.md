@@ -19,7 +19,7 @@
 
 ---
 
-## 📘 Investigating a Table Definition
+# 📘 Investigating a Table Definition
 
 ### 🔹 1. What is a Database Table?
 
@@ -282,7 +282,7 @@ WHERE mandt = '100'
 - SAP BTP ABAP Environment runs on SAP HANA.
 
 ---
-## 📘 Implementing Basic SELECT statement.
+# 📘 Implementing Basic SELECT statement.
 
 ABAP SQL is used to retrieve, insert, update, and delete data from database tables in SAP.
 
@@ -631,7 +631,8 @@ ENDIF.
 
 ---
 ---
-## 📘 Working with CDS Views.
+# 📘 Working with CDS Views.
+
 
 
 
