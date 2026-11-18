@@ -633,40 +633,440 @@ ENDIF.
 ---
 # 📘 Working with CDS Views.
 
+### 🔹 1. What are CDS Views?
+
+CDS stands for **Core Data Services**.
+
+ABAP CDS is a technology used to define reusable and semantically rich data models in SAP.
+
+CDS Views allow us to retrieve, combine, and organize data from database tables or other CDS Views.
+
+🔍 **In simple words:** Instead of writing the same SQL logic repeatedly in different ABAP programs, we can create a CDS View and reuse it whenever required.
+
+#### 🔹 Advantages of CDS Views
+
+- Reuse SQL logic in multiple ABAP programs.
+- Retrieve related data using associations.
+- Combine data using joins and unions.
+- Perform calculations and aggregations.
+- Use meaningful field names through aliases.
+- Add semantic information using annotations.
 
 
+### 🔹 2. ABAP Core Data Services (ABAP CDS)
+
+ABAP CDS provides an infrastructure for defining and consuming data models in SAP.
+
+Important terms:
+
+| Term | Description |
+|---|---|
+| ABAP CDS | Technology for defining data models |
+| CDS DDL | Language used to define CDS entities |
+| CDS View Entity | A reusable data model |
+| Annotations | Additional metadata for CDS Views |
+| Associations | Define relationships between CDS entities |
+
+CDS View definitions are created in Eclipse ADT as repository objects of type **Data Definition**.
+
+
+### 🔹 3. Understanding CDS View Definition
+
+A CDS View Entity is defined using the `DEFINE VIEW ENTITY` statement.
+
+#### 💻 Example
+
+```sql
+@EndUserText.label: 'Connection Information'
+
+DEFINE VIEW ENTITY /DMO/I_CONNECTION
+  AS SELECT FROM /dmo/connection AS Connection
+{
+    KEY carrier_id,
+    KEY connection_id,
+
+        departure_airport,
+        destination_airport
+}
+```
+
+#### 🔍 Explanation
+
+**1. Annotation**
+
+```sql
+@EndUserText.label: 'Connection Information'
+```
+
+- Annotations start with `@`.
+- They provide additional information about the CDS View.
+- This annotation defines a readable description.
+
+**2. DEFINE VIEW ENTITY**
+
+```sql
+DEFINE VIEW ENTITY /DMO/I_CONNECTION
+```
+
+Defines the CDS View Entity name.
+
+**3. AS SELECT FROM**
+
+```sql
+AS SELECT FROM /dmo/connection AS Connection
+```
+
+- `/dmo/connection` is the database table.
+- `AS` defines an alias.
+- `Connection` is the alias used inside the CDS definition.
+
+**4. View Elements**
+
+```sql
+{
+    KEY carrier_id,
+    KEY connection_id,
+        departure_airport,
+        destination_airport
+}
+```
+
+The curly brackets contain the fields exposed by the CDS View.
+
+**5. KEY**
+
+The `KEY` keyword identifies the key elements of the CDS View Entity.
+
+**6. AS (Alias)**
+
+```sql
+carrier_id AS AirlineID
+```
+
+An alias provides a meaningful name to a field.
+
+| Database Field | CDS Element |
+|---|---|
+| carrier_id | AirlineID |
+| connection_id | ConnectionID |
+| departure_airport | DepartureAirport |
 
 ---
 
-## 🔹 Interview Questions
+### 🔹 4. Associations in CDS Views
 
-**1. What is a database table?**
+An association defines a relationship between two CDS View Entities.
 
-A database table is a structure used to store data in rows and columns.
+For example:
 
-**2. What is a primary key?**
+- Connection CDS View contains connection information.
+- Carrier CDS View contains airline information.
+- Both are related through Carrier ID.
 
-A primary key is a field or combination of fields that uniquely identifies each record.
+#### 💻 Example
 
-**3. What is MANDT in SAP ABAP?**
+```sql
+DEFINE VIEW ENTITY ZI_CONNECTION
+  AS SELECT FROM zconnection AS Connection
 
-MANDT is the standard client field used to identify the SAP client.
+  ASSOCIATION TO ZI_CARRIER AS _Airline
+    ON Connection.carrier_id = _Airline.CarrierID
 
-**4. What is a client-dependent table?**
+{
+    KEY Connection.carrier_id,
+    KEY Connection.connection_id,
 
-A client-dependent table contains a client field, usually MANDT, to separate data between clients.
+        Connection.departure_airport,
 
-**5. What is a client-independent table?**
+        _Airline
+}
+```
 
-A client-independent table does not contain a client field, and its data is shared across clients.
+#### 🔍 Explanation
 
-**6. What is the difference between cross-client and client-specific?**
+**1. ASSOCIATION TO**
 
-Cross-client means the table definition is available across clients, whereas client-specific means the data is maintained separately for each client.
+```sql
+ASSOCIATION TO ZI_CARRIER AS _Airline
+```
 
-**7. Which transaction code is used to investigate table definitions?**
+Defines a relationship with another CDS View Entity.
 
-`SE11` – ABAP Dictionary.
+**2. ON Condition**
+
+```sql
+ON Connection.carrier_id = _Airline.CarrierID
+```
+
+Defines how the two CDS View Entities are related.
+
+**3. Exposing the Association**
+
+```sql
+_Airline
+```
+
+Adding the association to the element list makes it available to consumers of the CDS View.
+
+#### 🔍 Define vs Expose Association
+
+- **Define Association:** Create a relationship between CDS entities.
+- **Expose Association:** Make the relationship available to consumers.
+
+---
+
+### 🔹 5. Annotations in CDS Views
+
+Annotations provide additional metadata to describe a CDS View and its elements.
+
+Annotations always start with `@`.
+
+There are two important types:
+
+#### 5.1 Entity Annotations
+
+Entity annotations are written before the `DEFINE VIEW ENTITY` statement.
+
+💻 Example:
+
+```sql
+@EndUserText.label: 'Connection Information'
+@AccessControl.authorizationCheck: #CHECK
+
+DEFINE VIEW ENTITY ZI_CONNECTION
+  AS SELECT FROM zconnection
+{
+    KEY carrier_id,
+    KEY connection_id
+}
+```
+
+🔍 These annotations describe the CDS View as a whole.
+
+#### 5.2 Element Annotations
+
+Element annotations are written inside the curly brackets, before individual view elements.
+
+💻 Example:
+
+```sql
+DEFINE VIEW ENTITY ZI_CONNECTION
+  AS SELECT FROM zconnection
+{
+    KEY carrier_id,
+
+    @EndUserText.label: 'Connection Number'
+    KEY connection_id
+}
+```
+
+🔍 This annotation provides a description for the `connection_id` element.
+
+### Difference Between Entity and Element Annotations
+
+| Entity Annotations | Element Annotations |
+|---|---|
+| Written before view definition | Written inside `{ }` |
+| Describe the entire CDS View | Describe individual elements |
+| Apply to the view | Apply to specific fields |
+
+---
+
+### 🔹 6. Data Preview in Eclipse ADT
+
+Data Preview allows us to display and analyze the records returned by a CDS View Entity.
+
+#### Steps to Open Data Preview
+
+1. Open the CDS View Entity in Eclipse ADT.
+2. Right-click anywhere in the source code.
+3. Select **Open With**.
+4. Choose **Data Preview**.
+
+**Shortcut:** Press `F8` while the cursor is inside the CDS definition.
+
+#### Features of Data Preview
+
+- Display records returned by the CDS View.
+- Sort and filter data.
+- Adjust displayed columns.
+- Explore related data through associations.
+
+#### Follow Association
+
+To view related data:
+
+1. Open Data Preview.
+2. Right-click on a record.
+3. Select **Follow Association**.
+4. Choose the required association, for example `_Airline`.
+
+ADT displays the related data from the associated CDS View Entity.
+
+---
+
+### 🔹 7. Where-Used List in Eclipse ADT
+
+The Where-Used List helps us find development objects that directly use a particular database table.
+
+#### Steps
+
+1. Open the database table definition in ADT.
+2. Right-click anywhere in the source code.
+3. Select **Get Where-used List**.
+4. ADT displays the development objects that use the table.
+
+**Shortcut:** `Ctrl + Shift + G`
+
+#### Example
+
+Suppose the database table `ZEMPLOYEE` is used by:
+
+- `ZI_EMPLOYEE`
+- `ZI_EMPLOYEE_SALARY`
+- `ZI_EMPLOYEE_DEPARTMENT`
+
+The Where-Used List helps us identify these objects.
+
+We can also apply filters to display specific object types, such as CDS Views.
+
+---
+
+### 🔹 8. Using CDS Views in ABAP SQL
+
+ABAP SQL allows us to read data directly from a CDS View Entity using a SELECT statement.
+
+#### 8.1 Reading Data from a Database Table
+
+💻 Example:
+
+```abap
+SELECT FROM /dmo/connection
+  FIELDS carrier_id,
+         connection_id
+  INTO TABLE @DATA(lt_connection).
+```
+
+#### 8.2 Reading Data from a CDS View
+
+💻 Example:
+
+```abap
+SELECT FROM /DMO/I_Connection
+  FIELDS AirlineID,
+         ConnectionID,
+         DepartureAirport,
+         DestinationAirport
+  INTO TABLE @DATA(lt_connection).
+```
+
+🔍 Important points:
+
+- A CDS View Entity can be used as a data source in ABAP SQL.
+- Use CDS element names in the `FIELDS` clause.
+- Aliases defined in the CDS View are used instead of the original database field names.
+
+#### Advantages
+
+1. Reuse SQL logic defined in CDS Views.
+2. Improve code readability.
+3. Retrieve related data through associations.
+4. Avoid repeating the same data retrieval logic.
+
+---
+
+### 🔹 9. Path Expressions in ABAP SQL
+
+A path expression allows us to access fields from an associated CDS View Entity.
+
+For example:
+
+- `/DMO/I_Connection` contains connection information.
+- `/DMO/I_Carrier` contains airline information.
+- `_Airline` is the association name.
+- `Name` is the airline name in the associated CDS View.
+
+#### 💻 Example
+
+```abap
+SELECT FROM /DMO/I_Connection
+  FIELDS AirlineID,
+         ConnectionID,
+         \_Airline-Name AS AirlineName
+  INTO TABLE @DATA(lt_connection).
+```
+
+#### 🔍 Explanation
+
+| Code | Description |
+|---|---|
+| `/DMO/I_Connection` | Main CDS View Entity |
+| `\_Airline` | Association name |
+| `Name` | Field from associated CDS View |
+| `AS AirlineName` | Alias for the result field |
+
+**Why use backslash (`\`)?**
+
+The backslash is a mandatory prefix for association names in ABAP SQL path expressions.
+
+It allows us to access elements from an associated CDS View Entity.
+
+#### Example Output
+
+| AirlineID | ConnectionID | AirlineName |
+|---|---|---|
+| AA | 001 | American Airlines |
+| LH | 002 | Lufthansa |
+| JL | 003 | Japan Airlines |
+
+🔍 Using a path expression, we can retrieve related airline information without writing a separate SELECT statement.
+
+---
+
+## 🔹 10. Complete CDS View Workflow
+
+1. Create database tables or use existing tables.
+2. Create a CDS View Entity using Data Definition in ADT.
+3. Define the data source using `SELECT FROM`.
+4. Select the required fields.
+5. Define associations to related CDS entities.
+6. Add annotations to provide metadata.
+7. Activate the CDS View.
+8. Use Data Preview to analyze the data.
+9. Consume the CDS View using ABAP SQL.
+
+---
+
+## ⚠️ 11. Common Mistakes
+
+- Confusing database tables with CDS View Entities.
+- Using original database field names instead of CDS element aliases in ABAP SQL.
+- Forgetting to expose an association when consumers need it.
+- Forgetting the backslash (`\`) in ABAP SQL path expressions.
+- Confusing entity annotations with element annotations.
+- Assuming that CDS key elements automatically enforce database uniqueness.
+
+---
+
+## 🔑 12. Key Takeaways
+
+- CDS stands for Core Data Services.
+- CDS DDL is used to define CDS entities.
+- CDS View definitions are created as Data Definition objects in ADT.
+- `DEFINE VIEW ENTITY` defines a CDS View Entity.
+- `SELECT FROM` specifies the data source.
+- `KEY` identifies key elements.
+- `AS` defines aliases.
+- Associations define relationships between CDS entities.
+- Exposing an association makes it available to consumers.
+- Annotations provide additional metadata.
+- Data Preview helps analyze CDS View data.
+- Where-Used List identifies objects that use a database table.
+- ABAP SQL can read data from CDS View Entities.
+- Path expressions retrieve related data through associations.
+
+---
+
 
 ---
 
