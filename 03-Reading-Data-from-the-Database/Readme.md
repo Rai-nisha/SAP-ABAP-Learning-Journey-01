@@ -629,16 +629,14 @@ ENDIF.
 | SY-SUBRC = 0 | Successful result. |
 | SY-SUBRC = 4 | Empty result. |
 
----
+
 ---
 # 📘 Working with CDS Views.
 
 ### 🔹 1. What are CDS Views?
 
 CDS stands for **Core Data Services**.
-
 ABAP CDS is a technology used to define reusable and semantically rich data models in SAP.
-
 CDS Views allow us to retrieve, combine, and organize data from database tables or other CDS Views.
 
 🔍 **In simple words:** Instead of writing the same SQL logic repeatedly in different ABAP programs, we can create a CDS View and reuse it whenever required.
@@ -652,6 +650,7 @@ CDS Views allow us to retrieve, combine, and organize data from database tables 
 - Use meaningful field names through aliases.
 - Add semantic information using annotations.
 
+---
 
 ### 🔹 2. ABAP Core Data Services (ABAP CDS)
 
@@ -669,6 +668,7 @@ Important terms:
 
 CDS View definitions are created in Eclipse ADT as repository objects of type **Data Definition**.
 
+---
 
 ### 🔹 3. Understanding CDS View Definition
 
