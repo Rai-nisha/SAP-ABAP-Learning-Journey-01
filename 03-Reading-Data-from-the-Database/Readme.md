@@ -1023,7 +1023,7 @@ It allows us to access elements from an associated CDS View Entity.
 
 ---
 
-## 🔹 10. Complete CDS View Workflow
+### 🔹 10. Complete CDS View Workflow
 
 1. Create database tables or use existing tables.
 2. Create a CDS View Entity using Data Definition in ADT.
