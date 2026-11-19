@@ -4,13 +4,6 @@ CLASS lcl_connection DEFINITION.
 
     CLASS-DATA conn_counter TYPE i READ-ONLY.
 
-*    METHODS set_attributes
-*      IMPORTING
-*        i_carrier_id    TYPE /dmo/carrier_id
-*        i_connection_id TYPE /dmo/connection_id
-*      RAISING
-*        cx_abap_invalid_value.
-
     METHODS constructor
       IMPORTING
         i_connection_id TYPE /dmo/connection_id
@@ -73,15 +66,5 @@ CLASS lcl_connection IMPLEMENTATION.
     APPEND |Carrier Name: { carrier_name    }| TO r_output.
 
   ENDMETHOD.
-
-*  METHOD set_attributes.
-*    IF i_carrier_id IS INITIAL OR i_connection_id IS INITIAL.
-*      RAISE EXCEPTION TYPE cx_abap_invalid_value.
-*    ENDIF.
-*
-*    carrier_id    = i_carrier_id.
-*    connection_id = i_connection_id.
-*
-*  ENDMETHOD.
 
 ENDCLASS.
