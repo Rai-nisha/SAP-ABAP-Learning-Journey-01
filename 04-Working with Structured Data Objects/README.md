@@ -336,4 +336,7 @@ DATA connection TYPE st_connection.
 
 ---
 
+## 📘 Working with Structured Data Objects
+
+
 📚 **Learning Source:** SAP Learning – Declaring a Structured Data Object
