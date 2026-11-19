@@ -43,14 +43,9 @@ CLASS lcl_connection IMPLEMENTATION.
       RAISE EXCEPTION TYPE cx_abap_invalid_value.
     ENDIF.
 
-* Implementing SELECT statement that reads values for the new attributes from the database table.
+* Implementation of method constructor, replace the SELECT statement that reads from database 
+* table /dmo/connection with a SELECT statement that reads from CDS view entity /DMO/I_Connection.
 ***************************************************************************************************
-*    SELECT SINGLE
-*        FROM /dmo/connection
-*        FIELDS airport_from_id, airport_to_id
-*        WHERE carrier_id = @i_carrier_id AND connection_id = @i_connection_id
-*        INTO ( @airport_from_id, @airport_to_id ).
-
      SELECT SINGLE
          FROM /DMO/I_Connection
          FIELDS DepartureAirport, DestinationAirport, \_Airline-Name
