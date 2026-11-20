@@ -11,13 +11,6 @@
 
 ## 📘 Declaring a Structured Data Object
 
-### 🎯 Objective
-- Understand what a structured data object is.
-- Declare and use structured data objects in ABAP.
-- Define structured data types using `TYPES`.
-- Understand nested structures and structured constants.
-
----
 
 ### 📘 1. What is a Structured Data Object?
 
@@ -338,7 +331,368 @@ DATA connection TYPE st_connection.
 
 ## 📘 Structured Data Objects
 
+### 🔹 1. What is a Structure?
+
+A structure is a group of related fields stored together under a single variable name.
+
+For example, flight connection information can contain:
+
+- Departure Airport
+- Destination Airport
+- Airline Name
+
+Instead of declaring separate variables for each field, we can combine them into a single structure.
+
+#### 💻 Declaring a Structure
+
+```abap
+TYPES: BEGIN OF st_connection,
+         airport_from_id TYPE /dmo/airport_from_id,
+         airport_to_id   TYPE /dmo/airport_to_id,
+         carrier_name    TYPE /dmo/carrier_name,
+       END OF st_connection.
+
+DATA connection TYPE st_connection.
+```
+
+🔍 **Explanation:**
+
+- `TYPES` defines a new structure type.
+- `BEGIN OF` and `END OF` define the structure.
+- Each field inside the structure is called a component.
+- `DATA connection TYPE st_connection` creates a data object using this structure type.
 
 ---
 
-📚 **Learning Source:** SAP Learning – Declaring a Structured Data Object
+### 🔹 2. Accessing Structure Components
+
+To access a component of a structure, use a hyphen (`-`) between the structure name and the component name.
+
+#### 💻 Example
+
+```abap
+connection-airport_from_id = 'ABC'.
+connection-airport_to_id   = 'XYZ'.
+connection-carrier_name    = 'My Airline'.
+```
+
+🔍 **Explanation:**
+
+- `connection-airport_from_id` accesses the departure airport field.
+- `connection-airport_to_id` accesses the destination airport field.
+- `connection-carrier_name` accesses the airline name field.
+
+**Syntax:**
+
+```abap
+structure_name-component_name
+```
+
+Components can be used in assignments, method calls, `SELECT` statements and other operand positions.
+
+---
+
+### 🔹 3. Accessing Nested Structures
+
+A structure can contain another structure inside it. This is called a nested structure.
+
+#### 💻 Example
+
+```abap
+connection_nested-message-msgty = 'E'.
+connection_nested-message-msgid = 'ABC'.
+connection_nested-message-msgno = '123'.
+```
+
+🔍 **Explanation:**
+
+- `connection_nested` is the main structure.
+- `message` is a nested structure.
+- `msgty`, `msgid` and `msgno` are components inside the nested structure.
+
+**Syntax:**
+
+```abap
+main_structure-substructure-component
+```
+
+We use the hyphen (`-`) repeatedly to access components inside nested structures.
+
+---
+
+### 🔹 4. Filling a Structure Using `VALUE #( )`
+
+Instead of assigning values to each component separately, we can fill a structure using the `VALUE #( )` expression.
+
+#### 💻 Example
+
+```abap
+connection = VALUE #( airport_from_id = 'ABC'
+                      airport_to_id   = 'XYZ'
+                      carrier_name    = 'My Airline' ).
+```
+
+🔍 **Explanation:**
+
+- `VALUE` creates a structure with the specified values.
+- `#` allows ABAP to determine the type from the target variable.
+- Inside the parentheses, we specify the components and their values.
+
+#### 🔹 Clearing a Structure Using `VALUE #( )`
+
+```abap
+connection = VALUE #( ).
+```
+
+This resets all components to their initial values.
+
+It has the same effect as:
+
+```abap
+CLEAR connection.
+```
+
+⚠️ When assigning a new `VALUE #( )` to an existing structure, its previous contents are cleared and replaced with the new values.
+
+---
+
+### 🔹 5. Copying Structures
+
+We can copy the contents of one structure into another structure.
+
+#### 💻 Direct Assignment
+
+```abap
+connection_nested = connection.
+```
+
+🔍 Direct assignment copies data based on the component positions when the structure types are compatible.
+
+⚠️ If structures have different layouts, the copied data may end up in incorrect components even if the assignment is syntactically valid.
+
+#### 💻 Using `CORRESPONDING #( )`
+
+```abap
+connection_nested = CORRESPONDING #( connection ).
+```
+
+🔍 **Explanation:**
+
+`CORRESPONDING #( )` copies data between structures by matching component names rather than component positions.
+
+#### 🔹 Important Rules
+
+- Component names must match.
+- Components can be in different positions.
+- ABAP attempts type conversion if the types differ.
+- Components without matching names remain initial.
+
+🔑 `CORRESPONDING #( )` is generally safer when copying data between structures with different layouts.
+
+---
+
+### 🔹 6. Using Structures in ABAP SQL
+
+When retrieving data using a `SELECT` statement, the selected fields must be compatible with the target structure.
+
+#### 💻 Example
+
+```abap
+SELECT FROM /DMO/I_Connection
+  FIELDS DepartureAirport,
+         DestinationAirport,
+         \_Airline-Name
+  INTO @connection.
+```
+
+🔍 The selected fields are assigned to the target structure from left to right.
+
+The number, order and compatible types of the selected fields must match the target structure.
+
+⚠️ If the selected fields do not match the target structure, a runtime error can occur.
+
+---
+
+### 🔹 7. Using `FIELDS *`
+
+We can select all fields from a CDS view or database table using `*`.
+
+#### 💻 Example
+
+```abap
+DATA connection TYPE /DMO/I_Connection.
+
+SELECT FROM /DMO/I_Connection
+  FIELDS *
+  INTO @connection.
+```
+
+🔍 **Explanation:**
+
+- `FIELDS *` selects all fields exposed by the data source.
+- The target structure is typed using the CDS view itself.
+- This helps ensure the target structure matches the selected fields.
+
+⚠️ Selecting all fields may affect performance if unnecessary data is retrieved.
+
+🔑 Use this approach when the data source contains a small number of fields and all of them are required.
+
+---
+
+### 🔹 8. `INTO CORRESPONDING FIELDS OF`
+
+This addition assigns selected database fields to structure components with matching names.
+
+#### 💻 Example
+
+```abap
+SELECT FROM /DMO/I_Connection
+  FIELDS DepartureAirport,
+         DestinationAirport
+  INTO CORRESPONDING FIELDS OF @connection.
+```
+
+🔍 ABAP matches fields by their names instead of their positions.
+
+#### 🔹 Using Aliases with `AS`
+
+If the selected field name is different from the target structure component name, we can use an alias.
+
+```abap
+SELECT FROM /DMO/I_Connection
+  FIELDS DepartureAirport AS airport_from_id
+  INTO CORRESPONDING FIELDS OF @connection.
+```
+
+🔍 `AS` provides an alternative name for the selected field so that it matches the target structure component.
+
+---
+
+### 🔹 9. Inline Declaration in SELECT
+
+ABAP can automatically create a target data object based on the selected fields.
+
+#### 💻 Example
+
+```abap
+SELECT FROM /DMO/I_Connection
+  FIELDS DepartureAirport,
+         DestinationAirport
+  INTO TABLE @DATA(connection_inline).
+```
+
+🔍 **Explanation:**
+
+- `@DATA(connection_inline)` automatically declares the target.
+- The field names and types are derived from the selected fields.
+- We don't need to define the structure manually.
+
+⚠️ Inline declarations are supported after `INTO`, but not after `INTO CORRESPONDING FIELDS OF`.
+
+---
+
+### 🔹 10. SQL JOINs in ABAP
+
+A JOIN combines data from two or more database tables based on a related field.
+
+For example:
+
+- `/DMO/CONNECTION` contains flight connection information and airport IDs.
+- `/DMO/AIRPORT` contains airport details and names.
+
+Using a JOIN, we can retrieve the connection information along with the airport name in one SQL statement.
+
+#### 🔹 Components of a JOIN
+
+**1. Data Sources**
+
+The tables or views that we want to combine.
+
+**2. Join Condition (`ON`)**
+
+Specifies how records from the two data sources are related.
+
+**3. Join Type**
+
+Determines which records are included in the result.
+
+| Join Type | Description |
+|---|---|
+| `INNER JOIN` | Returns only matching records from both sources. |
+| `LEFT OUTER JOIN` | Returns all records from the left source and matching records from the right. |
+| `RIGHT OUTER JOIN` | Returns all records from the right source and matching records from the left. |
+| `CROSS JOIN` | Returns every possible combination of records. |
+
+---
+
+### 🔹 11. JOIN Conditions and Aliases
+
+#### 💻 Example of a JOIN Condition
+
+```abap
+ON c~airport_from_id = f~airport_id
+```
+
+🔍 This condition matches the departure airport ID from the connection data with the airport ID from the airport table.
+
+#### 🔹 Table Aliases
+
+Aliases provide short names for database tables or views.
+
+| Alias | Meaning |
+|---|---|
+| `c` | Connection table |
+| `f` | Departure airport table |
+| `t` | Destination airport table |
+
+#### 💻 Example
+
+```abap
+FROM /DMO/CONNECTION AS c
+LEFT OUTER JOIN /DMO/AIRPORT AS f
+```
+
+🔍 We can use aliases instead of writing full table names repeatedly.
+
+The tilde (`~`) separates the alias from the field name.
+
+```abap
+FIELDS c~airport_from_id,
+       f~name
+```
+
+---
+
+### 🔹 12. Nested JOINs
+
+A flight connection contains both a departure airport and a destination airport.
+
+Both airport details are stored in the same database table `/DMO/AIRPORT`.
+
+To retrieve both airport names, we can join the airport table twice using different aliases.
+
+| Alias | Purpose |
+|---|---|
+| `f` | Departure airport (From) |
+| `t` | Destination airport (To) |
+
+🔍 Different aliases allow us to use the same database table twice in one SQL statement and distinguish between the two airport records.
+
+---
+
+### 🔑 Key Takeaways
+
+- A structure groups related fields under one data object.
+- Use `-` to access structure components.
+- Nested structures can be accessed using multiple component selectors.
+- `VALUE #( )` fills a structure with values.
+- `CORRESPONDING #( )` copies values based on matching component names.
+- `INTO CORRESPONDING FIELDS OF` assigns database fields by matching names.
+- `@DATA(...)` can automatically declare a target structure.
+- SQL JOINs combine data from related database tables.
+- `ON` defines the relationship between data sources.
+- Aliases make SQL statements easier to read.
+- Nested JOINs allow the same table to be used more than once.
+
+---
+
