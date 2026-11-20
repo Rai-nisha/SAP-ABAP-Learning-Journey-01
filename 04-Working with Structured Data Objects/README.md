@@ -5,7 +5,7 @@
 
 1. [Declaring a Structured Data Object](#-declaring-a-structured-data-object)
     - [Database Table](#-1-what-is-a-database-table)
-2. [Working with Structured Data Objects](#-working-with-structured-data-objects)
+2. [Structured Data Objects](#-structured-data-objects)
 
 ---
 
@@ -336,7 +336,7 @@ DATA connection TYPE st_connection.
 
 ---
 
-## 📘 Working with Structured Data Objects
+## 📘 Structured Data Objects
 
 
 ---
