@@ -337,18 +337,6 @@ DATA connection TYPE st_connection.
 - `connection` is the structured data object (variable).
 - `airport_from_id` and `airport_to_id` are components.
 
----
-
-### 🔑 Key Takeaways
-
-- A structure groups multiple related fields into one data object.
-- Each component has its own name and data type.
-- Existing CDS views and global structure types can be used to declare structures.
-- `TYPES` is used to define structured data types.
-- `DATA` is used to declare structured data objects.
-- The hyphen (`-`) is used to access structure components.
-- A nested structure contains another structure as a component.
-- Structured constants are defined using `CONSTANTS` and require `VALUE`.
 
 ---
 
