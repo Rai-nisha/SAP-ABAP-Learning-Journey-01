@@ -2,8 +2,28 @@
 
 ## 📚 Topics Covered
 
-1. Declaring a Complex Internal Table
-2. Working with Complex Internal Tables
+1. [📘 Declaring a Complex Internal Table](#-1-declaring-a-complex-internal-table)
+   - [What is an Internal Table?](#-what-is-an-internal-table)
+   - [Simple Internal Table vs. Complex Internal Table](#-simple-internal-table-vs-complex-internal-table)
+   - [Scalar and Structured Data Types](#-what-are-scalar-and-structured-data-types)
+   - [Types of Internal Tables](#-types-of-internal-tables)
+   - [Unique and Non-Unique Keys](#-unique-and-non-unique-keys)
+   - [Primary Key and Secondary Key](#-primary-key-and-secondary-key)
+   - [Local and Global Table Types](#-local-and-global-table-types)
+
+2. [📘 Working with Complex Internal Tables](#-2-working-with-complex-internal-tables)
+   - [Filling Complex Internal Tables](#-filling-complex-internal-tables)
+   - [Accessing Complex Internal Tables](#-accessing-complex-internal-tables)
+   - [Modifying Complex Internal Tables](#-modifying-complex-internal-tables)
+   - [Complex Internal Tables in ABAP SQL](#-complex-internal-tables-in-abap-sql)
+
+3. [📘 Quick Revision](#-3-quick-revision)
+
+4. [⚠️ Common Mistakes to Avoid](#️-4-common-mistakes-to-avoid)
+
+5. [🔑 Key Takeaways](#-5-key-takeaways)
+
+6. [🎯 Practice in Eclipse ADT](#-6-practice-in-eclipse-adt)
 
 ---
 
