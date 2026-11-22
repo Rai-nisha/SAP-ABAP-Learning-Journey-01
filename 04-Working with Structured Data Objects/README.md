@@ -7,6 +7,35 @@
     - [Database Table](#-1-what-is-a-database-table)
 2. [Structured Data Objects](#-structured-data-objects)
 
+## 📚 Table of Contents
+
+- [📘 Declaring a Structured Data Object](#-declaring-a-structured-data-object)
+  - [1. What is a Structured Data Object?](#-1-what-is-a-structured-data-object)
+  - [2. Components of a Structure](#-2-components-of-a-structure)
+  - [3. Declaring a Structure Using an Existing CDS View](#-3-declaring-a-structure-using-an-existing-cds-view)
+  - [4. Analyzing Structures in the Debugger](#-4-analyzing-structures-in-the-debugger)
+  - [5. Structured Data Types](#-5-structured-data-types)
+  - [6. Defining a Structure Using `TYPES`](#-6-defining-a-structure-using-types)
+  - [7. Chain Statement](#-7-chain-statement)
+  - [8. Nested Structures](#-8-nested-structures)
+  - [9. Structured Constants](#-9-structured-constants)
+  - [10. Structure vs Structured Type](#-10-structure-vs-structured-type)
+
+- [📘 Structured Data Objects](#-structured-data-objects)
+  - [1. What is a Structure?](#-1-what-is-a-structure)
+  - [2. Accessing Structure Components](#-2-accessing-structure-components)
+  - [3. Accessing Nested Structures](#-3-accessing-nested-structures)
+  - [4. Filling a Structure Using `VALUE #( )`](#-4-filling-a-structure-using-value-)
+  - [5. Copying Structures](#-5-copying-structures)
+  - [6. Using Structures in ABAP SQL](#-6-using-structures-in-abap-sql)
+  - [7. Using `FIELDS *`](#-7-using-fields-)
+  - [8. `INTO CORRESPONDING FIELDS OF`](#-8-into-corresponding-fields-of)
+  - [9. Inline Declaration in SELECT](#-9-inline-declaration-in-select)
+  - [10. SQL JOINs in ABAP](#-10-sql-joins-in-abap)
+  - [11. JOIN Conditions and Aliases](#-11-join-conditions-and-aliases)
+
+- [🔑 Key Takeaways](#-key-takeaways)
+
 ---
 
 ## 📘 Declaring a Structured Data Object
