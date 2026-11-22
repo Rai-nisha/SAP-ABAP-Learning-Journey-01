@@ -3,12 +3,6 @@
 
 ## 📚 Table of Contents
 
-1. [Declaring a Structured Data Object](#-declaring-a-structured-data-object)
-    - [Database Table](#-1-what-is-a-database-table)
-2. [Structured Data Objects](#-structured-data-objects)
-
-## 📚 Table of Contents
-
 - [📘 Declaring a Structured Data Object](#-declaring-a-structured-data-object)
   - [1. What is a Structured Data Object?](#-1-what-is-a-structured-data-object)
   - [2. Components of a Structure](#-2-components-of-a-structure)
