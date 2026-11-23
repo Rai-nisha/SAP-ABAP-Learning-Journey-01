@@ -23,8 +23,6 @@
 
 5. [🔑 Key Takeaways](#-5-key-takeaways)
 
-6. [🎯 Practice in Eclipse ADT](#-6-practice-in-eclipse-adt)
-
 ---
 
 # 📘 1. Declaring a Complex Internal Table
@@ -786,28 +784,6 @@ The `type` field helps identify whether a record represents an airline or an air
 - `MODIFY ... INDEX` updates records using index access.
 - ABAP SQL can retrieve one record into a structure or multiple records into an internal table.
 - `UNION ALL` combines compatible SELECT results without removing duplicates.
-
----
-
-# 🎯 6. Practice in Eclipse ADT
-
-To understand these topics practically:
-
-1. Create a global ABAP class implementing `IF_OO_ADT_CLASSRUN`.
-2. Declare a structure for airline or flight connection data.
-3. Create an internal table using that structure.
-4. Insert records using `APPEND` and `VALUE #( )`.
-5. Copy data using `CORRESPONDING #( )`.
-6. Retrieve records using index access and key access.
-7. Use `LOOP AT ... WHERE` to filter records.
-8. Update records using `MODIFY TABLE` and `MODIFY ... INDEX`.
-9. Read database records using `SELECT SINGLE` and `SELECT ... INTO TABLE`.
-10. Experiment with `UNION ALL`.
-
-**Useful ADT shortcuts:**
-
-- `CTRL + F3` – Activate the class.
-- `F9` – Execute the ABAP console application.
 
 ---
 
