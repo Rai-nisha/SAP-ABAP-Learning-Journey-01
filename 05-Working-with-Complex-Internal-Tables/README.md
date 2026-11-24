@@ -254,10 +254,12 @@ It can be reused in multiple ABAP programs and classes.
 A complex internal table contains structured rows. To add data, we can use a work area.
 
 ### What is a Work Area?
-
 A work area is a structure that temporarily holds one row of an internal table.
-
 Think of it as a temporary container used to prepare a record before adding it to the internal table.
+
+##### There are two ways to declare work area connection:
+- Reference the row type directly
+- Reference the row type indirectly using LIKE LINE OF <internal_table>.
 
 ### 1. Declare a Work Area Using LIKE LINE OF
 
@@ -271,10 +273,10 @@ DATA connection LIKE LINE OF connections.
 
 `LIKE LINE OF` automatically takes the row structure of the internal table `connections`.
 
-**Advantages:**
+**Defining work areas with LIKE LINE OF has two advantages:**
+- It reveals the purpose of the structured variable as work area for the internal table
+- It ensures that the work area fits to the internal table, even if the definition of the internal table changes
 
-- Clearly identifies the variable as a work area.
-- Automatically follows the internal table's row structure if it changes.
 
 ### 2. Fill a Work Area and Use APPEND
 
