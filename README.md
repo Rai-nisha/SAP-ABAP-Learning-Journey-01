@@ -1,5 +1,5 @@
 # SAP-ABAP-Learning-Journey-01
-#### Learning Basic ABAP Programming
+### Learning Basic ABAP Programming
 ![SAP ABAP](https://img.shields.io/badge/SAP-ABAP-0FA6A6?style=for-the-badge&logo=sap&logoColor=white)
 ![ABAP on HANA](https://img.shields.io/badge/ABAP_on-HANA-0070F2?style=for-the-badge&logo=sap&logoColor=white)
 ![SAP S/4HANA](https://img.shields.io/badge/SAP-S%2F4HANA-00A6A6?style=for-the-badge&logo=sap&logoColor=white)
