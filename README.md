@@ -8,8 +8,7 @@
 
 ## Learning Basic ABAP Programming
 
-Documenting my SAP ABAP learning journey, hands-on coding exercises, ABAP Cloud concepts, CDS views, RAP development.
-
+ABAP fundamentals, Object-Oriented Programming, ABAP SQL, Business Objects, EML, and SAP RAP.
 
 ## Objective
 
