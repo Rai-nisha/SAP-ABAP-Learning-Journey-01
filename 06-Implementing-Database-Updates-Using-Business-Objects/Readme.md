@@ -2,8 +2,8 @@
 
 ## 📑 Table of Contents
 
-1. [Analyzing a Business Object](#-1-analyzing-a-business-object)
-   - [What is a Business Object?](#what-is-a-business-object)
+1. [Analyzing a Business Object](#1-analyzing-a-business-object)
+   - [What is a Business Object?](#-what-is-a-business-object)
    - [Behavior Definition](#behavior-definition)
    - [Behavior Implementation](#behavior-implementation)
    - [Managed vs Unmanaged](#managed-vs-unmanaged-implementation)
