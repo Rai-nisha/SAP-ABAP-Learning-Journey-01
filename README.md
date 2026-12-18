@@ -10,10 +10,6 @@
 
 ABAP fundamentals, Object-Oriented Programming, ABAP SQL, Business Objects, EML, and SAP RAP.
 
-## Objective
-
-To develop strong SAP ABAP programming skills and prepare for the SAP ABAP - Backend Developer.
-
 
 ## Learning Areas
 
