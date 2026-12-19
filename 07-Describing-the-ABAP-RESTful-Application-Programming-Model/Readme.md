@@ -1,9 +1,9 @@
 # Describing the ABAP RESTful Application Programming Model
 
 
-## 📘 Introduction to RESTful Application Programming (RAP)
+### 📘 Introduction to RESTful Application Programming (RAP)
 
-### 📌 Overview
+#### 📌 Overview
 
 The RESTful Application Programming Model (RAP) is SAP's modern programming model for developing business applications in SAP S/4HANA.
 
