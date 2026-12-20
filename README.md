@@ -13,17 +13,9 @@ ABAP fundamentals, Object-Oriented Programming, ABAP SQL, Business Objects, EML,
 
 ## Learning Areas
 
-- ABAP fundamentals and modern syntax
-
-- Internal tables and Open SQL
-
-- ABAP Dictionary and CDS view entities
-
-- ABAP Objects and clean code
-
-- RESTful Application Programming Model (RAP)
-
-- ABAP Cloud and Clean Core
-
-- Joule for developers
-
+- Work with the ABAP development environment
+- Apply basic techniques of ABAP
+- Create simple object-oriented programs
+- Use ABAP SQL to access the database
+- Work with Business Objects and the Entity Manipulation Language
+- Develop simple applications with the ABAP RESTful Application Programming Model
