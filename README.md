@@ -4,15 +4,12 @@
 
 ### 📚 Learning Basic ABAP Programming
 
-![SAP ABAP](https://img.shields.io/badge/SAP-ABAP-0A6ED1?style=for-the-badge&logo=sap&logoColor=white)
-![Learning](https://img.shields.io/badge/Status-Learning-brightgreen?style=for-the-badge)
-![Modules](https://img.shields.io/badge/Learning_Modules-07-orange?style=for-the-badge)
-
 ![SAP ABAP](https://img.shields.io/badge/SAP-ABAP-0FA6A6?style=for-the-badge&logo=sap&logoColor=white)
 ![ABAP on HANA](https://img.shields.io/badge/ABAP_on-HANA-0070F2?style=for-the-badge&logo=sap&logoColor=white)
 ![SAP S/4HANA](https://img.shields.io/badge/SAP-S%2F4HANA-00A6A6?style=for-the-badge&logo=sap&logoColor=white)
 ![ABAP OOPs](https://img.shields.io/badge/🧩-ABAP_OOPs-6A5ACD?style=for-the-badge)
 ![Eclipse ADT](https://img.shields.io/badge/Eclipse-ADT-F48225?style=for-the-badge&logo=eclipseide&logoColor=white)
+![Learning](https://img.shields.io/badge/Status-Learning-brightgreen?style=for-the-badge)
 
 **A structured learning journey exploring ABAP fundamentals,
 Object-Oriented Programming, ABAP SQL, Business Objects,
