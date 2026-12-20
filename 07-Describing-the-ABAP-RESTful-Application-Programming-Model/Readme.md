@@ -23,7 +23,7 @@ In this section, I learned how to create a database table, understand RAP archit
    - [ETag and Concurrency Control](#-15-etag-and-concurrency-control)
    - [Database Table Activation](#-16-database-table-activation)
 2. [Generating Additional Objects and Previewing the OData UI Service](#-2-generating-additional-objects-and-previewing-the-odata-ui-service)
-   - [Object Generator - Generating RAP Objects](#-21-object-generator-generating-rap-objects)
+   - [Object Generator - Generating RAP Objects](#-21-object-generator---generating-rap-objects)
    - [Publish and Preview the OData UI Service](#-22-publish-and-preview-the-odata-ui-service)
 4. [Improving the User Experience](#-3-improving-the-user-experience)
    - [Metadata Extension](#-31-metadata-extension)
