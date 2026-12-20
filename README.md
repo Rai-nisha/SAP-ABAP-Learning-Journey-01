@@ -1,35 +1,18 @@
-# SAP-ABAP-Learning-Journey-01
-
-![SAP ABAP](https://img.shields.io/badge/SAP-ABAP-0FA6A6?style=for-the-badge&logo=sap&logoColor=white)
-![ABAP on HANA](https://img.shields.io/badge/ABAP_on-HANA-0070F2?style=for-the-badge&logo=sap&logoColor=white)
-![SAP S/4HANA](https://img.shields.io/badge/SAP-S%2F4HANA-00A6A6?style=for-the-badge&logo=sap&logoColor=white)
-![ABAP OOPs](https://img.shields.io/badge/🧩-ABAP_OOPs-6A5ACD?style=for-the-badge)
-![Eclipse ADT](https://img.shields.io/badge/Eclipse-ADT-F48225?style=for-the-badge&logo=eclipseide&logoColor=white)
-
-## Learning Basic ABAP Programming
-
-ABAP fundamentals, Object-Oriented Programming, ABAP SQL, Business Objects, EML, and SAP RAP.
-
-
-## Learning Areas
-
-- Work with the ABAP development environment
-- Apply basic techniques of ABAP
-- Create simple object-oriented programs
-- Use ABAP SQL to access the database
-- Work with Business Objects and the Entity Manipulation Language
-- Develop simple applications with the ABAP RESTful Application Programming Model
-
----
 <div align="center">
 
-# 🚀 SAP ABAP Learning Journey
+# 🚀 SAP ABAP Learning Journey-01
 
 ### 📚 Learning Basic ABAP Programming
 
 ![SAP ABAP](https://img.shields.io/badge/SAP-ABAP-0A6ED1?style=for-the-badge&logo=sap&logoColor=white)
 ![Learning](https://img.shields.io/badge/Status-Learning-brightgreen?style=for-the-badge)
 ![Modules](https://img.shields.io/badge/Learning_Modules-07-orange?style=for-the-badge)
+
+![SAP ABAP](https://img.shields.io/badge/SAP-ABAP-0FA6A6?style=for-the-badge&logo=sap&logoColor=white)
+![ABAP on HANA](https://img.shields.io/badge/ABAP_on-HANA-0070F2?style=for-the-badge&logo=sap&logoColor=white)
+![SAP S/4HANA](https://img.shields.io/badge/SAP-S%2F4HANA-00A6A6?style=for-the-badge&logo=sap&logoColor=white)
+![ABAP OOPs](https://img.shields.io/badge/🧩-ABAP_OOPs-6A5ACD?style=for-the-badge)
+![Eclipse ADT](https://img.shields.io/badge/Eclipse-ADT-F48225?style=for-the-badge&logo=eclipseide&logoColor=white)
 
 **A structured learning journey exploring ABAP fundamentals,
 Object-Oriented Programming, ABAP SQL, Business Objects,
@@ -127,42 +110,6 @@ SAP-ABAP-Learning-Journey-01/
 | **EML** | Entity Manipulation Language |
 | **SAP RAP** | RESTful Application Development |
 
----
-
-## 📊 Learning Progress
-
-Tracking my progress throughout the learning journey.
-
-| Module | Topic | Status |
-|:---:|-------|:---:|
-| 01 | Working with Internal Tables | ⬜ |
-| 02 | Working with Classes | ⬜ |
-| 03 | Reading Data from the Database | ⬜ |
-| 04 | Working with Structured Data Objects | ⬜ |
-| 05 | Working with Complex Internal Tables | ⬜ |
-| 06 | Database Updates Using Business Objects | ⬜ |
-| 07 | ABAP RESTful Application Programming Model | ⬜ |
-
-**Progress Legend:**
-
-- ⬜ Not Started
-- 🔄 In Progress
-- ✅ Completed
-
-> This section will be updated as I progress through
-> each learning module.
-
----
-
-## 💡 Learning Approach
-
-My learning process follows four essential steps:
-
-**📖 Learn → 💻 Practice → 🛠️ Implement → 🚀 Improve**
-
-Each module helps strengthen my understanding of ABAP
-programming through practical coding exercises and
-hands-on implementations.
 
 ---
 
