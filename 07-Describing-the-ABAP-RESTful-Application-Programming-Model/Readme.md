@@ -26,7 +26,7 @@ In this section, I learned how to create a database table, understand RAP archit
    - [Object Generator - Generating RAP Objects](#-21-object-generator---generating-rap-objects)
    - [Publish and Preview the OData UI Service](#-22-publish-and-preview-the-odata-ui-service)
 3. [Adding ABAP Logic – Validations and Determinations](#-3-adding-abap-logic--validations-and-determinations)
-   - [Technical Key vs Semantic Key](#-31-technical-key-vs-semantic-key)
+   - [Technical Key vs Semantic Key](#-1-technical-key-vs-semantic-key)
    - [Validations in RAP](#-32-validations-in-rap)
    - [Message Class and Error Messages](#-33-message-class-and-error-messages)
    - [Defining Validations in Behavior Definition](#-34-defining-validations-in-behavior-definition)
