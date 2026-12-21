@@ -338,6 +338,470 @@ Test Fiori Elements App
 Implement Custom Business Logic
 ```
 ---
+
+### 📘 RAP – Adding ABAP Logic (Validations and Determinations)
+
+In RAP, we use validations and determinations to implement business logic in a Business Object (BO).
+
+- **Validation:** Checks whether the entered data follows business rules.
+- **Determination:** Automatically calculates or fills data based on certain conditions.
+
+These features help maintain data consistency and improve the user experience.
+
+---
+
+## 1. 🔹 Technical Key vs Semantic Key
+
+In RAP, a database record can have a technical key and a semantic key.
+
+### Technical Key
+- Used to identify a database record uniquely.
+- Commonly consists of the Client field and a UUID.
+- UUID is generated automatically by the RAP runtime when a new instance is created.
+
+### Semantic Key
+- Represents the business identity of a record.
+- Defined according to business requirements.
+- Must be unique according to business rules.
+
+**Example: Flight Management**
+
+| Field | Value |
+|---|---|
+| Client | 100 |
+| UUID | Automatically generated |
+| Airline ID | AI |
+| Flight Number | 101 |
+
+Here:
+- Client + UUID = Technical Key.
+- Airline ID + Flight Number = Semantic Key.
+
+**🔍 Why do we need semantic key validation?**
+
+Two flight records may have different UUIDs but the same Airline ID and Flight Number. Therefore, we need a validation to prevent duplicate business records.
+
+---
+
+## 2. 🔹 Validations in RAP
+
+A validation checks whether the data entered by the user satisfies the business rules.
+
+**Example:** In a Flight Management application:
+
+- Airline ID must exist.
+- Airline ID + Flight Number must be unique.
+- Departure and destination airports must be different.
+- Flight price must be greater than zero.
+
+If the data is incorrect, the validation reports an error and prevents the invalid changes from being saved.
+
+### Types of Validations
+
+| Validation | Purpose |
+|---|---|
+| Check Semantic Key | Prevent duplicate flight records |
+| Check Airline Exists | Ensure the airline exists in master data |
+| Check Airports | Ensure departure and destination airports are different |
+| Validate Price | Ensure flight price is greater than zero |
+
+### 2.1 Message Class
+
+A Message Class is a collection of messages belonging to an application area.
+
+We create message classes in Eclipse ADT and use them to display meaningful messages to users.
+
+**Example:**
+
+| Message Number | Message Text |
+|---|---|
+| 001 | Flight already exists |
+| 002 | Airline does not exist |
+| 003 | Departure and destination airports cannot be the same |
+| 101 | Flight price must be greater than zero |
+
+**Placeholders in Messages**
+
+Messages can contain up to four placeholders: `&1`, `&2`, `&3`, and `&4`.
+
+Example:
+
+```text
+Flight &1 already exists for airline &2
+```
+
+The placeholders are replaced with actual values when the message is displayed.
+
+### 2.2 Defining a Validation in Behavior Definition (BDEF)
+
+Validations are declared in the Behavior Definition and implemented in the Behavior Pool class.
+
+**Syntax:**
+
+```abap
+validation validation_name on save {
+    create;
+    field FieldName;
+}
+```
+
+**Example:**
+
+```abap
+validation validatePrice on save {
+    create;
+    field Price;
+}
+```
+
+**Explanation:**
+
+- `validation`: Declares a validation.
+- `validatePrice`: Name of the validation.
+- `on save`: Executes during the save process.
+- `create`: Executes whenever a new record is created.
+- `field Price`: For other operations, executes when Price changes.
+
+### 2.3 Implementing a Validation
+
+After defining a validation, use the Eclipse ADT quick fix (`Ctrl + 1`) to generate its implementation method in the Behavior Pool class.
+
+The method is identified by:
+
+```abap
+FOR VALIDATE ON SAVE
+```
+
+The validation method receives `KEYS`, which contains the keys of the created or changed records.
+
+### 2.4 Important EML Statements and Structures
+
+**1. READ ENTITIES**
+
+READ ENTITIES is used to read business object data from the transactional buffer.
+
+Example:
+
+```abap
+READ ENTITIES OF ZR_Flight IN LOCAL MODE
+  ENTITY Flight
+  FIELDS ( Price )
+  WITH CORRESPONDING #( keys )
+  RESULT DATA(flights).
+```
+
+**Explanation:**
+
+- `READ ENTITIES`: Reads business object records.
+- `OF ZR_Flight`: Specifies the business object.
+- `IN LOCAL MODE`: Accesses the current transactional context without normal authorization and feature-control checks.
+- `ENTITY Flight`: Specifies the entity.
+- `FIELDS ( Price )`: Reads the required field.
+- `WITH CORRESPONDING #( keys )`: Uses the keys received by the validation.
+- `RESULT DATA(flights)`: Stores the result in an internal table.
+
+**2. FAILED Structure**
+
+The FAILED structure identifies records that have failed validation. The RAP runtime uses it to prevent invalid changes from being saved.
+
+Example:
+
+```abap
+failed_record-%tky = flight-%tky.
+
+APPEND failed_record TO failed-flight.
+```
+
+- `%tky`: Identifies the affected transactional record.
+- `failed-flight`: Contains records that failed validation.
+
+**3. REPORTED Structure**
+
+The REPORTED structure is used to send messages to the RAP runtime so that they can be displayed in the application.
+
+Example:
+
+```abap
+reported_record-%tky = flight-%tky.
+
+reported_record-%msg = new_message(
+    id       = '/LRN/S4D400'
+    number   = '101'
+    severity = ms-error
+).
+
+APPEND reported_record TO reported-flight.
+```
+
+**Explanation:**
+
+- `%tky`: Identifies the affected record.
+- `%msg`: Contains the message object.
+- `new_message( )`: Creates a message.
+- `id`: Message class name.
+- `number`: Message number.
+- `severity`: Message severity.
+- `reported-flight`: Stores the reported message.
+
+**4. %ELEMENT – Field Highlighting**
+
+The `%element` component is used to highlight the field associated with a validation message in the application.
+
+Example:
+
+```abap
+reported_record-%element-Price =
+    if_abap_behv=>mk-on.
+```
+
+This highlights the Price field in the UI.
+
+**Important:** Use `if_abap_behv=>mk-on` and `if_abap_behv=>mk-off` for these RAP field indicators.
+
+### 2.5 Validation Process
+
+The general validation process is:
+
+1. User enters data in the application.
+2. User chooses Save.
+3. RAP triggers the validation.
+4. READ ENTITIES reads the user-entered data.
+5. Business rules are checked.
+6. If the data is incorrect, FAILED identifies the affected record.
+7. REPORTED sends the error message to the application.
+8. The RAP runtime prevents the invalid changes from being saved.
+
+---
+
+## 3. 🔹 Determinations in RAP
+
+A determination is used to execute business logic automatically based on defined conditions or events.
+
+**Example: Determine Cities Based on Airport Codes**
+
+In a Flight Management application, the user enters:
+
+- Departure Airport: BOM
+- Destination Airport: DEL
+
+The application automatically determines:
+
+- Departure City: Mumbai
+- Destination City: Delhi
+
+The user does not need to enter the city information manually.
+
+### 3.1 Defining a Determination in BDEF
+
+Determinations are declared in the Behavior Definition.
+
+**Example:**
+
+```abap
+determination getCities on save {
+    field AirportFromID, AirportToID;
+}
+```
+
+**Explanation:**
+
+- `determination`: Declares a determination.
+- `getCities`: Name of the determination.
+- `on save`: Executes during the save process.
+- `field AirportFromID, AirportToID`: Triggers when either specified airport field changes.
+
+### 3.2 Determination Implementation
+
+The determination method is implemented in the Behavior Pool class.
+
+The implementation generally follows these steps:
+
+1. Read the airport codes using READ ENTITIES.
+2. Retrieve city and country information from the airport CDS view.
+3. Store the derived information in an internal table.
+4. Update the transactional buffer using MODIFY ENTITIES.
+
+### 3.3 READ ENTITIES in Determination
+
+First, read the airport codes from the current transactional buffer.
+
+```abap
+READ ENTITIES OF ZR_Flight IN LOCAL MODE
+  ENTITY Flight
+  FIELDS ( AirportFromID AirportToID )
+  WITH CORRESPONDING #( keys )
+  RESULT DATA(flights).
+```
+
+The result contains the airport codes entered by the user.
+
+### 3.4 Reading Airport Information
+
+The demonstration data model provides the CDS view entity `/DMO/I_AIRPORT`.
+
+It can be used to retrieve the city and country associated with an airport code.
+
+The determination uses the airport IDs to find the corresponding city and country information.
+
+### 3.5 MODIFY ENTITIES
+
+After deriving the required information, we need to update the business object.
+
+For this, RAP provides MODIFY ENTITIES.
+
+Example:
+
+```abap
+MODIFY ENTITIES OF ZR_Flight IN LOCAL MODE
+  ENTITY Flight
+  UPDATE FIELDS ( FromCity ToCity )
+  WITH connections_upd.
+```
+
+**Explanation:**
+
+- `MODIFY ENTITIES`: Modifies business object data.
+- `OF ZR_Flight`: Specifies the business object.
+- `IN LOCAL MODE`: Modifies data in the current transactional context.
+- `ENTITY Flight`: Specifies the entity.
+- `UPDATE FIELDS`: Specifies the fields to update.
+- `WITH connections_upd`: Supplies the updated records.
+
+**Important:** The internal table `connections_upd` must use the appropriate `TYPE TABLE FOR UPDATE` structure and include the required `%control` information.
+
+MODIFY ENTITIES updates the transactional buffer. It does not directly commit the data to the database.
+
+---
+
+## 4. 🔹 Practical Exercise – Validate Flight Price
+
+**Objective:** Implement a validation to ensure that flight price is always greater than zero.
+
+### Business Rule
+
+| Flight Price | Validation Result |
+|---|---|
+| 5000 | Valid |
+| 1000 | Valid |
+| 0 | Invalid |
+| -500 | Invalid |
+
+### Step 1: Define Validation in BDEF
+
+Open the Behavior Definition `ZR_##FLIGHT` and add:
+
+```abap
+validation validatePrice on save {
+    create;
+    field Price;
+}
+```
+
+This ensures that the validation executes for every create operation and when Price changes during other operations.
+
+### Step 2: Declare Structures
+
+Inside the validation method, declare:
+
+```abap
+DATA failed_record   LIKE LINE OF failed-flight.
+DATA reported_record LIKE LINE OF reported-flight.
+```
+
+These structures are used to store failed records and reported messages.
+
+### Step 3: Read User Input
+
+Use READ ENTITIES to read the Price field from the transactional buffer.
+
+```abap
+READ ENTITIES OF ZR_##Flight IN LOCAL MODE
+  ENTITY Flight
+  FIELDS ( Price )
+  WITH CORRESPONDING #( keys )
+  RESULT DATA(flights).
+```
+
+Replace `##` with your group number.
+
+### Step 4: Check Flight Price
+
+Loop through the records and check whether the Price is greater than zero.
+
+```abap
+LOOP AT flights INTO DATA(flight).
+
+  IF flight-Price <= 0.
+
+    failed_record-%tky = flight-%tky.
+    APPEND failed_record TO failed-flight.
+
+    reported_record-%tky = flight-%tky.
+
+    reported_record-%msg = new_message(
+        id       = '/LRN/S4D400'
+        number   = '101'
+        severity = ms-error
+    ).
+
+    APPEND reported_record TO reported-flight.
+
+  ENDIF.
+
+ENDLOOP.
+```
+
+### Step 5: Activate and Test
+
+1. Activate the Behavior Definition.
+2. Activate the Behavior Pool class.
+3. Set a breakpoint at the READ ENTITIES statement.
+4. Restart the OData UI service preview.
+5. Open an existing flight record.
+6. Change the Price and choose Save.
+7. Test with both valid and invalid prices.
+8. Debug the validation method and observe FAILED and REPORTED.
+
+**Expected Result:**
+
+- Positive price: Record can be saved.
+- Zero or negative price: Error message is displayed and the invalid change is rejected.
+
+---
+
+## 5. 🔹 Validation vs Determination
+
+| Validation | Determination |
+|---|---|
+| Checks business rules | Executes automatic business logic |
+| Checks data consistency | Calculates or derives values |
+| Can reject invalid changes | Can update business object data |
+| Uses FAILED and REPORTED | Uses READ ENTITIES and MODIFY ENTITIES when reading and updating data |
+| Example: Price must be positive | Example: Determine city from airport code |
+
+**Easy way to remember:**
+
+- Validation = Checking data.
+- Determination = Automatic processing.
+
+---
+
+## 6. ⚠️ Important Points to Remember
+
+- Validations and determinations are declared in the Behavior Definition.
+- Their implementation methods are written in the Behavior Pool class.
+- Use `READ ENTITIES` to read RAP business object data.
+- Use `FAILED` to identify records that must not be saved.
+- Use `REPORTED` to return messages to the application.
+- Use `new_message( )` to create message objects.
+- Use `%tky` to identify transactional records.
+- Use `%element` to highlight specific fields.
+- Use `MODIFY ENTITIES` to update data in the transactional buffer.
+- Avoid SELECT statements inside loops in performance-sensitive code. Prefer efficient set-based database access.
+
+
+---
+
 # 🔹 3. Improving the User Experience
 
 After generating the RAP application, we may need to customize the user interface.
