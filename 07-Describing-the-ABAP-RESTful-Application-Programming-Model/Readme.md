@@ -447,7 +447,7 @@ The placeholders are replaced with actual values when the message is displayed.
 
 ---
 
-## 🔹 3.4 Defining Validation in Behavior Definition (BDEF)
+## 🔹 3.4 Defining Validation in Behavior Definition 
 
 Validations are declared in the Behavior Definition and implemented in the Behavior Pool class.
 
