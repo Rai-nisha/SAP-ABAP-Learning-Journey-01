@@ -339,7 +339,7 @@ Implement Custom Business Logic
 ```
 ---
 
-### 📘 RAP – Adding ABAP Logic (Validations and Determinations)
+# 📘 Adding ABAP Logic (Validations and Determinations)
 
 In RAP, we use validations and determinations to implement business logic in a Business Object (BO).
 
