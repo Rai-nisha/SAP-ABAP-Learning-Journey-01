@@ -13,25 +13,6 @@ In this section, I learned how to create a database table, understand RAP archit
 
 ---
 
-## 📑 Table of Contents
-
-1. [Exploring the Architecture](#-1-exploring-the-architecture)
-   - [Creation of the Data Model](#-11-creation-of-the-data-model)
-   - [Data Elements and Domains](#-12-data-elements-and-domains)
-   - [Primary Key and UUID](#-13-primary-key-and-uuid)
-   - [Administrative Fields](#-14-administrative-fields)
-   - [ETag and Concurrency Control](#-15-etag-and-concurrency-control)
-   - [Database Table Activation](#-16-database-table-activation)
-2. [Generating Additional Objects and Previewing the OData UI Service](#-2-generating-additional-objects-and-previewing-the-odata-ui-service)
-   - [Object Generator - Generating RAP Objects](#-21-object-generator---generating-rap-objects)
-   - [Publish and Preview the OData UI Service](#-22-publish-and-preview-the-odata-ui-service)
-3. [Improving the User Experience](#-3-improving-the-user-experience)
-   - [Metadata Extension](#-31-metadata-extension)
-   - [Read-Only Fields](#-32-read-only-fields)
-   - [UI LineItem Annotation](#-33-ui-lineitem-annotation)
-   - [UI Identification Annotation](#-34-ui-identification-annotation)
-   - [Value Help](#-35-value-help)
-
    ## 📑 Table of Contents
 
 1. [Exploring the Architecture](#-1-exploring-the-architecture)
