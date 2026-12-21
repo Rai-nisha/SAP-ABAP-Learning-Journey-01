@@ -26,7 +26,7 @@ In this section, I learned how to create a database table, understand RAP archit
    - [Object Generator - Generating RAP Objects](#-21-object-generator---generating-rap-objects)
    - [Publish and Preview the OData UI Service](#-22-publish-and-preview-the-odata-ui-service)
 3. [Adding ABAP Logic – Validations and Determinations](#-3-adding-abap-logic--validations-and-determinations)
-   - [Technical Key vs Semantic Key](#-1-technical-key-vs-semantic-key)
+   - [Technical Key vs Semantic Key](#-31-technical-key-vs-semantic-key)
    - [Validations in RAP](#-32-validations-in-rap)
    - [Message Class and Error Messages](#-33-message-class-and-error-messages)
    - [Defining Validations in Behavior Definition](#-34-defining-validations-in-behavior-definition)
@@ -359,7 +359,7 @@ These features help maintain data consistency and improve the user experience.
 
 ---
 
-## 1. 🔹 Technical Key vs Semantic Key
+## 🔹 3.1 Technical Key vs Semantic Key
 
 In RAP, a database record can have a technical key and a semantic key.
 
@@ -392,7 +392,7 @@ Two flight records may have different UUIDs but the same Airline ID and Flight N
 
 ---
 
-## 2. 🔹 Validations in RAP
+## 🔹3.2 Validations in RAP
 
 A validation checks whether the data entered by the user satisfies the business rules.
 
@@ -414,7 +414,7 @@ If the data is incorrect, the validation reports an error and prevents the inval
 | Check Airports | Ensure departure and destination airports are different |
 | Validate Price | Ensure flight price is greater than zero |
 
-### 2.1 Message Class
+### 3.2.1 Message Class
 
 A Message Class is a collection of messages belonging to an application area.
 
@@ -441,7 +441,7 @@ Flight &1 already exists for airline &2
 
 The placeholders are replaced with actual values when the message is displayed.
 
-### 2.2 Defining a Validation in Behavior Definition (BDEF)
+### 3.2.2 Defining a Validation in Behavior Definition (BDEF)
 
 Validations are declared in the Behavior Definition and implemented in the Behavior Pool class.
 
@@ -471,7 +471,7 @@ validation validatePrice on save {
 - `create`: Executes whenever a new record is created.
 - `field Price`: For other operations, executes when Price changes.
 
-### 2.3 Implementing a Validation
+### 3.2.3 Implementing a Validation
 
 After defining a validation, use the Eclipse ADT quick fix (`Ctrl + 1`) to generate its implementation method in the Behavior Pool class.
 
@@ -483,7 +483,7 @@ FOR VALIDATE ON SAVE
 
 The validation method receives `KEYS`, which contains the keys of the created or changed records.
 
-### 2.4 Important EML Statements and Structures
+### 3.2.4 Important EML Statements and Structures
 
 **1. READ ENTITIES**
 
@@ -567,7 +567,7 @@ This highlights the Price field in the UI.
 
 **Important:** Use `if_abap_behv=>mk-on` and `if_abap_behv=>mk-off` for these RAP field indicators.
 
-### 2.5 Validation Process
+### 3.2.5 Validation Process
 
 The general validation process is:
 
@@ -582,7 +582,7 @@ The general validation process is:
 
 ---
 
-## 3. 🔹 Determinations in RAP
+## 🔹3.3 Determinations in RAP
 
 A determination is used to execute business logic automatically based on defined conditions or events.
 
@@ -600,7 +600,7 @@ The application automatically determines:
 
 The user does not need to enter the city information manually.
 
-### 3.1 Defining a Determination in BDEF
+### 3.3.1 Defining a Determination in BDEF
 
 Determinations are declared in the Behavior Definition.
 
@@ -619,7 +619,7 @@ determination getCities on save {
 - `on save`: Executes during the save process.
 - `field AirportFromID, AirportToID`: Triggers when either specified airport field changes.
 
-### 3.2 Determination Implementation
+### 3.3.2 Determination Implementation
 
 The determination method is implemented in the Behavior Pool class.
 
@@ -630,7 +630,7 @@ The implementation generally follows these steps:
 3. Store the derived information in an internal table.
 4. Update the transactional buffer using MODIFY ENTITIES.
 
-### 3.3 READ ENTITIES in Determination
+### 3.3.3 READ ENTITIES in Determination
 
 First, read the airport codes from the current transactional buffer.
 
@@ -644,7 +644,7 @@ READ ENTITIES OF ZR_Flight IN LOCAL MODE
 
 The result contains the airport codes entered by the user.
 
-### 3.4 Reading Airport Information
+### 3.3.4 Reading Airport Information
 
 The demonstration data model provides the CDS view entity `/DMO/I_AIRPORT`.
 
@@ -652,7 +652,7 @@ It can be used to retrieve the city and country associated with an airport code.
 
 The determination uses the airport IDs to find the corresponding city and country information.
 
-### 3.5 MODIFY ENTITIES
+### 3.3.5 MODIFY ENTITIES
 
 After deriving the required information, we need to update the business object.
 
@@ -682,7 +682,7 @@ MODIFY ENTITIES updates the transactional buffer. It does not directly commit th
 
 ---
 
-## 4. 🔹 Practical Exercise – Validate Flight Price
+## 🔹3.4 Practical Exercise – Validate Flight Price
 
 **Objective:** Implement a validation to ensure that flight price is always greater than zero.
 
