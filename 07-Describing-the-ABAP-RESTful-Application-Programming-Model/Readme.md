@@ -364,11 +364,13 @@ These features help maintain data consistency and improve the user experience.
 In RAP, a database record can have a technical key and a semantic key.
 
 ### Technical Key
+
 - Used to identify a database record uniquely.
 - Commonly consists of the Client field and a UUID.
 - UUID is generated automatically by the RAP runtime when a new instance is created.
 
 ### Semantic Key
+
 - Represents the business identity of a record.
 - Defined according to business requirements.
 - Must be unique according to business rules.
@@ -392,7 +394,7 @@ Two flight records may have different UUIDs but the same Airline ID and Flight N
 
 ---
 
-## 🔹3.2 Validations in RAP
+## 🔹 3.2 Validations in RAP
 
 A validation checks whether the data entered by the user satisfies the business rules.
 
@@ -414,7 +416,9 @@ If the data is incorrect, the validation reports an error and prevents the inval
 | Check Airports | Ensure departure and destination airports are different |
 | Validate Price | Ensure flight price is greater than zero |
 
-### 3.2.1 Message Class
+---
+
+## 🔹 3.3 Message Class and Error Messages
 
 A Message Class is a collection of messages belonging to an application area.
 
@@ -429,7 +433,7 @@ We create message classes in Eclipse ADT and use them to display meaningful mess
 | 003 | Departure and destination airports cannot be the same |
 | 101 | Flight price must be greater than zero |
 
-**Placeholders in Messages**
+### Placeholders in Messages
 
 Messages can contain up to four placeholders: `&1`, `&2`, `&3`, and `&4`.
 
@@ -441,7 +445,9 @@ Flight &1 already exists for airline &2
 
 The placeholders are replaced with actual values when the message is displayed.
 
-### 3.2.2 Defining a Validation in Behavior Definition (BDEF)
+---
+
+## 🔹 3.4 Defining Validation in Behavior Definition (BDEF)
 
 Validations are declared in the Behavior Definition and implemented in the Behavior Pool class.
 
@@ -469,9 +475,11 @@ validation validatePrice on save {
 - `validatePrice`: Name of the validation.
 - `on save`: Executes during the save process.
 - `create`: Executes whenever a new record is created.
-- `field Price`: For other operations, executes when Price changes.
+- `field Price`: Specifies the field whose changes trigger the validation during update operations.
 
-### 3.2.3 Implementing a Validation
+---
+
+## 🔹 3.5 Implementing Validation Logic
 
 After defining a validation, use the Eclipse ADT quick fix (`Ctrl + 1`) to generate its implementation method in the Behavior Pool class.
 
@@ -483,7 +491,7 @@ FOR VALIDATE ON SAVE
 
 The validation method receives `KEYS`, which contains the keys of the created or changed records.
 
-### 3.2.4 Important EML Statements and Structures
+### 3.5.1 Important EML Statements and Structures
 
 **1. READ ENTITIES**
 
@@ -567,7 +575,7 @@ This highlights the Price field in the UI.
 
 **Important:** Use `if_abap_behv=>mk-on` and `if_abap_behv=>mk-off` for these RAP field indicators.
 
-### 3.2.5 Validation Process
+### 3.5.2 Validation Process
 
 The general validation process is:
 
@@ -580,9 +588,106 @@ The general validation process is:
 7. REPORTED sends the error message to the application.
 8. The RAP runtime prevents the invalid changes from being saved.
 
+### 3.5.3 Practical Exercise – Validate Flight Price
+
+**Objective:** Implement a validation to ensure that flight price is always greater than zero.
+
+#### Business Rule
+
+| Flight Price | Validation Result |
+|---|---|
+| 5000 | Valid |
+| 1000 | Valid |
+| 0 | Invalid |
+| -500 | Invalid |
+
+**Step 1: Define Validation in BDEF**
+
+Open the Behavior Definition `ZR_##FLIGHT` and add:
+
+```abap
+validation validatePrice on save {
+    create;
+    field Price;
+}
+```
+
+This ensures that the validation executes for every create operation and when Price changes during update operations.
+
+**Step 2: Declare Structures**
+
+Inside the validation method, declare:
+
+```abap
+DATA failed_record   LIKE LINE OF failed-flight.
+DATA reported_record LIKE LINE OF reported-flight.
+```
+
+These structures are used to store failed records and reported messages.
+
+**Step 3: Read User Input**
+
+Use READ ENTITIES to read the Price field from the transactional buffer.
+
+```abap
+READ ENTITIES OF ZR_##Flight IN LOCAL MODE
+  ENTITY Flight
+  FIELDS ( Price )
+  WITH CORRESPONDING #( keys )
+  RESULT DATA(flights).
+```
+
+Replace `##` with your group number.
+
+**Step 4: Check Flight Price**
+
+Loop through the records and check whether the Price is greater than zero.
+
+```abap
+LOOP AT flights INTO DATA(flight).
+
+  IF flight-Price <= 0.
+
+    failed_record-%tky = flight-%tky.
+    APPEND failed_record TO failed-flight.
+
+    reported_record-%tky = flight-%tky.
+
+    reported_record-%msg = new_message(
+        id       = '/LRN/S4D400'
+        number   = '101'
+        severity = ms-error
+    ).
+
+    APPEND reported_record TO reported-flight.
+
+    reported_record-%element-Price =
+        if_abap_behv=>mk-on.
+
+  ENDIF.
+
+ENDLOOP.
+```
+
+**Step 5: Activate and Test**
+
+1. Activate the Behavior Definition.
+2. Activate the Behavior Pool class.
+3. Set a breakpoint at the READ ENTITIES statement.
+4. Restart the OData UI service preview.
+5. Open an existing flight record.
+6. Change the Price and choose Save.
+7. Test with both valid and invalid prices.
+8. Debug the validation method and observe FAILED and REPORTED.
+
+**Expected Result:**
+
+- Positive price: Record can be saved.
+- Zero or negative price: Error message is displayed and the invalid change is rejected.
+
 ---
 
-## 🔹3.3 Determinations in RAP
+## 🔹 3.6 Determinations in RAP
 
 A determination is used to execute business logic automatically based on defined conditions or events.
 
@@ -600,7 +705,11 @@ The application automatically determines:
 
 The user does not need to enter the city information manually.
 
-### 3.3.1 Defining a Determination in BDEF
+---
+
+## 🔹 3.7 Implementing Determination Logic
+
+### 3.7.1 Defining a Determination in BDEF
 
 Determinations are declared in the Behavior Definition.
 
@@ -619,7 +728,7 @@ determination getCities on save {
 - `on save`: Executes during the save process.
 - `field AirportFromID, AirportToID`: Triggers when either specified airport field changes.
 
-### 3.3.2 Determination Implementation
+### 3.7.2 Determination Implementation
 
 The determination method is implemented in the Behavior Pool class.
 
@@ -630,7 +739,7 @@ The implementation generally follows these steps:
 3. Store the derived information in an internal table.
 4. Update the transactional buffer using MODIFY ENTITIES.
 
-### 3.3.3 READ ENTITIES in Determination
+### 3.7.3 READ ENTITIES in Determination
 
 First, read the airport codes from the current transactional buffer.
 
@@ -644,7 +753,7 @@ READ ENTITIES OF ZR_Flight IN LOCAL MODE
 
 The result contains the airport codes entered by the user.
 
-### 3.3.4 Reading Airport Information
+### 3.7.4 Reading Airport Information
 
 The demonstration data model provides the CDS view entity `/DMO/I_AIRPORT`.
 
@@ -652,7 +761,7 @@ It can be used to retrieve the city and country associated with an airport code.
 
 The determination uses the airport IDs to find the corresponding city and country information.
 
-### 3.3.5 MODIFY ENTITIES
+### 3.7.5 MODIFY ENTITIES
 
 After deriving the required information, we need to update the business object.
 
@@ -682,103 +791,7 @@ MODIFY ENTITIES updates the transactional buffer. It does not directly commit th
 
 ---
 
-## 🔹3.4 Practical Exercise – Validate Flight Price
-
-**Objective:** Implement a validation to ensure that flight price is always greater than zero.
-
-### Business Rule
-
-| Flight Price | Validation Result |
-|---|---|
-| 5000 | Valid |
-| 1000 | Valid |
-| 0 | Invalid |
-| -500 | Invalid |
-
-### Step 1: Define Validation in BDEF
-
-Open the Behavior Definition `ZR_##FLIGHT` and add:
-
-```abap
-validation validatePrice on save {
-    create;
-    field Price;
-}
-```
-
-This ensures that the validation executes for every create operation and when Price changes during other operations.
-
-### Step 2: Declare Structures
-
-Inside the validation method, declare:
-
-```abap
-DATA failed_record   LIKE LINE OF failed-flight.
-DATA reported_record LIKE LINE OF reported-flight.
-```
-
-These structures are used to store failed records and reported messages.
-
-### Step 3: Read User Input
-
-Use READ ENTITIES to read the Price field from the transactional buffer.
-
-```abap
-READ ENTITIES OF ZR_##Flight IN LOCAL MODE
-  ENTITY Flight
-  FIELDS ( Price )
-  WITH CORRESPONDING #( keys )
-  RESULT DATA(flights).
-```
-
-Replace `##` with your group number.
-
-### Step 4: Check Flight Price
-
-Loop through the records and check whether the Price is greater than zero.
-
-```abap
-LOOP AT flights INTO DATA(flight).
-
-  IF flight-Price <= 0.
-
-    failed_record-%tky = flight-%tky.
-    APPEND failed_record TO failed-flight.
-
-    reported_record-%tky = flight-%tky.
-
-    reported_record-%msg = new_message(
-        id       = '/LRN/S4D400'
-        number   = '101'
-        severity = ms-error
-    ).
-
-    APPEND reported_record TO reported-flight.
-
-  ENDIF.
-
-ENDLOOP.
-```
-
-### Step 5: Activate and Test
-
-1. Activate the Behavior Definition.
-2. Activate the Behavior Pool class.
-3. Set a breakpoint at the READ ENTITIES statement.
-4. Restart the OData UI service preview.
-5. Open an existing flight record.
-6. Change the Price and choose Save.
-7. Test with both valid and invalid prices.
-8. Debug the validation method and observe FAILED and REPORTED.
-
-**Expected Result:**
-
-- Positive price: Record can be saved.
-- Zero or negative price: Error message is displayed and the invalid change is rejected.
-
----
-
-## 5. 🔹 Validation vs Determination
+## 🔹 3.8 Validation vs Determination
 
 | Validation | Determination |
 |---|---|
@@ -788,14 +801,12 @@ ENDLOOP.
 | Uses FAILED and REPORTED | Uses READ ENTITIES and MODIFY ENTITIES when reading and updating data |
 | Example: Price must be positive | Example: Determine city from airport code |
 
-**Easy way to remember:**
+**🔍 Easy way to remember:**
 
 - Validation = Checking data.
 - Determination = Automatic processing.
 
----
-
-## 6. ⚠️ Important Points to Remember
+### 🔑 Important Points to Remember
 
 - Validations and determinations are declared in the Behavior Definition.
 - Their implementation methods are written in the Behavior Pool class.
