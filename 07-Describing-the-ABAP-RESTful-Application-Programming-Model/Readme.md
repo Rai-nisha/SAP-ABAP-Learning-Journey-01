@@ -25,12 +25,40 @@ In this section, I learned how to create a database table, understand RAP archit
 2. [Generating Additional Objects and Previewing the OData UI Service](#-2-generating-additional-objects-and-previewing-the-odata-ui-service)
    - [Object Generator - Generating RAP Objects](#-21-object-generator---generating-rap-objects)
    - [Publish and Preview the OData UI Service](#-22-publish-and-preview-the-odata-ui-service)
-4. [Improving the User Experience](#-3-improving-the-user-experience)
+3. [Improving the User Experience](#-3-improving-the-user-experience)
    - [Metadata Extension](#-31-metadata-extension)
    - [Read-Only Fields](#-32-read-only-fields)
    - [UI LineItem Annotation](#-33-ui-lineitem-annotation)
    - [UI Identification Annotation](#-34-ui-identification-annotation)
    - [Value Help](#-35-value-help)
+
+   ## 📑 Table of Contents
+
+1. [Exploring the Architecture](#-1-exploring-the-architecture)
+   - [Creation of the Data Model](#-11-creation-of-the-data-model)
+   - [Data Elements and Domains](#-12-data-elements-and-domains)
+   - [Primary Key and UUID](#-13-primary-key-and-uuid)
+   - [Administrative Fields](#-14-administrative-fields)
+   - [ETag and Concurrency Control](#-15-etag-and-concurrency-control)
+   - [Database Table Activation](#-16-database-table-activation)
+2. [Generating Additional Objects and Previewing the OData UI Service](#-2-generating-additional-objects-and-previewing-the-odata-ui-service)
+   - [Object Generator - Generating RAP Objects](#-21-object-generator---generating-rap-objects)
+   - [Publish and Preview the OData UI Service](#-22-publish-and-preview-the-odata-ui-service)
+3. [Adding ABAP Logic – Validations and Determinations](#-3-adding-abap-logic--validations-and-determinations)
+   - [Technical Key vs Semantic Key](#-31-technical-key-vs-semantic-key)
+   - [Validations in RAP](#-32-validations-in-rap)
+   - [Message Class and Error Messages](#-33-message-class-and-error-messages)
+   - [Defining Validations in Behavior Definition](#-34-defining-validations-in-behavior-definition)
+   - [Implementing Validation Logic](#-35-implementing-validation-logic)
+   - [Determinations in RAP](#-36-determinations-in-rap)
+   - [Implementing Determination Logic](#-37-implementing-determination-logic)
+   - [Validation vs Determination](#-38-validation-vs-determination)
+4. [Improving the User Experience](#-4-improving-the-user-experience)
+   - [Metadata Extension](#-41-metadata-extension)
+   - [Read-Only Fields](#-42-read-only-fields)
+   - [UI LineItem Annotation](#-43-ui-lineitem-annotation)
+   - [UI Identification Annotation](#-44-ui-identification-annotation)
+   - [Value Help](#-45-value-help)
 
 ---
 
@@ -339,7 +367,7 @@ Implement Custom Business Logic
 ```
 ---
 
-# 📘 Adding ABAP Logic (Validations and Determinations)
+# 3.📘 Adding ABAP Logic (Validations and Determinations)
 
 In RAP, we use validations and determinations to implement business logic in a Business Object (BO).
 
@@ -802,7 +830,7 @@ ENDLOOP.
 
 ---
 
-# 🔹 3. Improving the User Experience
+# 🔹 4. Improving the User Experience
 
 After generating the RAP application, we may need to customize the user interface.
 
@@ -814,7 +842,7 @@ For example:
 
 RAP provides UI annotations and Metadata Extensions for these requirements.
 
-## 🔹 3.1 Metadata Extension
+## 🔹 4.1 Metadata Extension
 A Metadata Extension is a separate ABAP repository object used to maintain annotations for a CDS entity.
 It helps separate UI-related annotations from the main CDS view definition.
 
@@ -833,7 +861,7 @@ To use a Metadata Extension, the CDS view must contain:
 This annotation allows extensions for the CDS entity.
 The generator automatically creates this annotation and the corresponding Metadata Extension in the exercise.
 
-## 🔹 3.2 Read-Only Fields
+## 🔹 4.2 Read-Only Fields
 
 A read-only field is a field that users can view but cannot modify.
 
@@ -845,7 +873,7 @@ The Behavior Definition allows developers to control field properties, including
 
 **Remember:** Read-only fields protect important information from unwanted modifications.
 
-## 🔹 3.3 UI LineItem Annotation
+## 🔹 4.3 UI LineItem Annotation
 
 The `@UI.lineItem` annotation controls how fields are displayed in the List Report page of a Fiori Elements application.
 It uses the `position` property to determine the order of columns.
@@ -876,7 +904,7 @@ The position determines the order in which columns appear in the List Report.
 
 **Remember:** `@UI.lineItem` = Controls columns in the List Report.
 
-## 🔹 3.4 UI Identification Annotation
+## 🔹 4.4 UI Identification Annotation
 
 The `@UI.identification` annotation controls the arrangement of fields on the Object Page.
 
@@ -910,7 +938,7 @@ The position determines the order in which fields appear on the Object Page.
 | `@UI.lineItem` | Controls columns in the List Report. |
 | `@UI.identification` | Controls fields on the Object Page. |
 
-## 🔹 3.5 Value Help (Input Help)
+## 🔹 4.5 Value Help (Input Help)
 
 Value Help allows users to select predefined values instead of entering them manually.
 
