@@ -144,3 +144,11 @@ Feel free to explore the modules and share your thoughts.
 ⭐ **If you find this repository helpful, consider giving it a star!**
 
 </div>
+
+## 🏆 SAP Certification
+
+[![SAP Certified - ABAP Cloud](https://img.shields.io/badge/SAP_Certified-Back--End_Developer_%7C_ABAP_Cloud-0FAAFF?style=for-the-badge&logo=sap&logoColor=white)](https://badger.learning.sap.com/verify/xohil-vanan-pyryc-rykyt-mydym)
+
+**SAP Certified Back-End Developer – ABAP Cloud**
+
+[Verify My SAP Certification](https://badger.learning.sap.com/verify/xohil-vanan-pyryc-rykyt-mydym)
